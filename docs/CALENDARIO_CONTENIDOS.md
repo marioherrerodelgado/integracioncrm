@@ -22,6 +22,7 @@ Estado: ✅ publicado · ✍️ siguiente · ⏳ pendiente · ⚠️ requiere re
 | 12 | ⏳ | Zoho One para centros de formación: qué aplicaciones usar | zoho one educación | Zoho CRM y Zoho One |
 | 13 | ⏳ | Cómo responder a un lead en menos de 5 minutos (sin estar pendiente) | tiempo de respuesta leads | Automatización |
 | 14 | ⏳ | Qué medir en un centro de formación: 10 indicadores para dirección | kpi centro de formación | Datos y reporting |
+| 15 | ✅ | Zoho CRM o Bigin: cuál elegir y cuándo dar el salto | zoho crm vs bigin | Precios de Zoho · Implementación |
 
 ## Notas para los marcados con ⚠️
 

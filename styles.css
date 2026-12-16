@@ -310,7 +310,7 @@ svg { display: block; }
   .menu-toggle span:not(.sr-only) { width: 19px; height: 2px; background: var(--ink); transition: transform .2s ease; }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4px) rotate(-45deg); }
-  .main-nav { position: absolute; inset: 68px 20px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; background: rgba(255,255,255,.98); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .main-nav { position: absolute; inset: 68px 20px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
   .main-nav.open { display: flex; }
   .main-nav > a:not(.button) { padding: 13px 10px; }
   .main-nav .button { margin-top: 6px; }
@@ -323,7 +323,7 @@ svg { display: block; }
   .menu-toggle span:not(.sr-only) { width: 19px; height: 2px; background: var(--ink); transition: transform .2s ease; }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4px) rotate(-45deg); }
-  .main-nav { position: absolute; inset: 68px 14px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; background: rgba(255,255,255,.98); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .main-nav { position: absolute; inset: 68px 14px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
   .main-nav.open { display: flex; }
   .main-nav > a:not(.button) { padding: 13px 10px; }
   .main-nav .button { margin-top: 6px; }
@@ -756,12 +756,19 @@ body { background: none; }
 .tiene-sub::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 12px; }
 
 @media (max-width: 1199px) {
+  .main-nav > * { flex: none; }
   .tiene-sub { width: 100%; }
-  .sub-toggle { width: 100%; justify-content: space-between; padding: 11px 13px; }
+  .main-nav > a:not(.button), .sub-toggle { display: flex; align-items: center; min-height: 46px; padding: 10px 13px; border-radius: 10px; font-size: 16px; }
+  .sub-toggle { width: 100%; justify-content: space-between; }
+  .sub-toggle svg { width: 14px; height: 14px; }
   .submenu { position: static; min-width: 0; margin: 2px 0 8px; padding: 4px 0 4px 12px; border: 0; border-left: 2px solid var(--line); border-radius: 0; box-shadow: none; transform: none; opacity: 1; visibility: visible; }
   .submenu[hidden] { display: none !important; }
+  /* El centrado de escritorio (translateX(-50%)) pesa más que .submenu: sin esta
+     regla, el desplegable abierto se va medio ancho a la izquierda y se corta. */
+  .tiene-sub.abierto .submenu { transform: none; transition: none; }
   .tiene-sub::after { display: none; }
-  .submenu a { padding: 9px 11px; font-size: 13.5px; }
+  .submenu a { display: flex; align-items: center; min-height: 44px; padding: 8px 11px; font-size: 15px; line-height: 1.35; white-space: normal; }
+  .submenu-todos { font-size: 15px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .submenu, .sub-toggle svg { transition: none; } }
 
@@ -809,10 +816,14 @@ body { background: none; }
    pantalla en móviles bajos. Se limita y se le da scroll propio, para que el
    último enlace siempre sea alcanzable. */
 @media (max-width: 1199px) {
-  .main-nav.open { max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .main-nav.open { max-height: calc(100vh - 82px); max-height: calc(100dvh - 82px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .main-nav.open::-webkit-scrollbar { width: 4px; }
   .main-nav.open::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  /* El aviso de cookies tapaba la mitad del menú; vuelve al cerrarlo */
+  body:has(.main-nav.open) .cookie-banner { visibility: hidden; }
 }
+/* En táctil, la página no se mueve detrás del menú abierto */
+@media (max-width: 1199px) and (pointer: coarse) { html:has(.main-nav.open) { overflow: hidden; } }
 
 /* Diagrama vertical para móvil.
    En horizontal el diagrama mide 620px: en un móvil de 375 solo se ve la

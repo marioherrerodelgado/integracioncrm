@@ -2,7 +2,8 @@
 // Uso (con la web servida en local):  node tools/comprobar-navegador.mjs
 // Detecta: desbordamiento horizontal, texto fuera de la pantalla (también el que
 // un contenedor recorta sin desbordar la página), texto ilegible por no tener
-// contraste con su fondo, errores de JavaScript y recursos propios que no cargan.
+// contraste con su fondo, errores de JavaScript, recursos propios que no cargan y
+// el menú del móvil (que cada desplegable se abra al pulsarlo y no salga cortado).
 // Sale con código 1 si encuentra algo.
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
@@ -108,6 +109,34 @@ for (const ruta of paginas) {
       return out;
     });
     for (const f of fallos) problemas.push(`${actual}: ${f}`);
+  }
+}
+
+// Menú del móvil. Es el mismo en todas las páginas (tools/menu.py), así que basta
+// con una. Se pulsa de verdad y con otro desplegable ya abierto, que es como
+// falló: los enlaces salían cortados y la segunda pulsación no hacía nada.
+for (const ancho of [320, 390, 820]) {
+  actual = `menú a ${ancho}px`;
+  await pagina.setViewportSize({ width: ancho, height: 740 });
+  await pagina.goto(BASE + "/", { waitUntil: "load" });
+  await pagina.click(".menu-toggle");
+  const grupos = await pagina.locator(".sub-toggle").count();
+  for (let i = 0; i < grupos; i++) {
+    const boton = pagina.locator(".sub-toggle").nth(i);
+    const nombre = (await boton.textContent()).trim();
+    await boton.click();
+    await pagina.waitForTimeout(250);
+    const fallo = await boton.evaluate((b) => {
+      if (b.getAttribute("aria-expanded") !== "true") return "no se abre al pulsarlo";
+      const menu = b.closest("nav").getBoundingClientRect();
+      const fuera = [...b.nextElementSibling.querySelectorAll("a")].filter((a) => {
+        const r = document.createRange(); r.selectNodeContents(a);
+        const c = r.getBoundingClientRect();
+        return c.left < menu.left || c.right > menu.right;
+      });
+      return fuera.length ? `${fuera.length} enlaces cortados, como «${fuera[0].textContent.trim()}»` : "";
+    });
+    if (fallo) problemas.push(`${actual}: «${nombre}» ${fallo}`);
   }
 }
 await navegador.close();

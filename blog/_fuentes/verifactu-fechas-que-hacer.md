@@ -1,13 +1,14 @@
 ---
 titulo: Verifactu: las fechas que están en vigor y qué hacer antes
-titulo_seo: Verifactu: fechas en vigor en 2027 y qué hacer | IntegraciónCRM
-descripcion: Verifactu se aplazó a 2027: empresas el 1 de enero y autónomos el 1 de julio. Quién está obligado, qué debe hacer tu programa y qué preguntar a tu proveedor.
-resumen: Medio internet sigue dando las fechas de 2026, que quedaron sin efecto. Aquí están las que dice el BOE, quién queda fuera y qué revisar con tu programa de facturación.
+titulo_seo: Verifactu se aplaza a 2028: fechas y qué hacer | IntegraciónCRM
+descripcion: Verifactu se aplaza al 6 de octubre de 2028 para empresas y autónomos, a falta de convalidación. Quién está obligado y qué preguntar a tu proveedor.
+resumen: Medio internet sigue dando las fechas de 2026 o las de 2027, que ya no son las que están en vigor. Aquí están las que dice el BOE, quién queda fuera y qué revisar con tu programa de facturación.
 categoria: Automatización
 fecha: 2026-09-19
+actualizado: 2026-12-16
 relacionados: /servicios/zoho-verifactu/, /servicios/zoho-books/, /sectores/crm-asesorias-gestorias/
 pregunta: ¿Cuándo entra en vigor Verifactu?
-respuesta: Para empresas que tributan por el Impuesto sobre Sociedades, el 1 de enero de 2027. Para autónomos y el resto de obligados, el 1 de julio de 2027. Las fechas de 2026 quedaron sin efecto con el Real Decreto-ley 15/2025.
+respuesta: Según la Agencia Tributaria, hay que estar adaptado antes del 6 de octubre de 2028, tanto empresas como autónomos. Lo fija el Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026 y pendiente de convalidación a 16 de diciembre. Si no se convalidara, lo prudente es contar con que volverían las fechas de 2027.
 pregunta: ¿Verifactu obliga a enviar todas las facturas a Hacienda?
 respuesta: Solo en la modalidad Verifactu, que envía cada registro al emitir. Existe la alternativa de no enviarlos, pero entonces el programa debe firmar electrónicamente cada registro y llevar un registro de eventos completo.
 pregunta: ¿Quién está exento de Verifactu?
@@ -15,17 +16,18 @@ respuesta: Quien ya está en el SII, las empresas con domicilio fiscal en País 
 pregunta: ¿Existen programas homologados por Hacienda?
 respuesta: No. La Agencia Tributaria no homologa ni certifica programas de facturación. Es el fabricante quien firma una declaración responsable de que su sistema cumple. Desconfía de quien venda un sello oficial.
 ---
-Si buscas Verifactu, la mitad de lo que vas a leer está desactualizado. El calendario se ha aplazado dos veces, así que hay artículos, comerciales y hasta documentación de fabricantes que siguen dando fechas que ya no existen. Empecemos por ahí.
+Si buscas Verifactu, la mitad de lo que vas a leer está desactualizado. El calendario se ha aplazado tres veces, así que hay artículos, comerciales y hasta documentación de fabricantes que siguen dando fechas que ya no existen. Empecemos por ahí.
 
 ## Las fechas que están en vigor
 
 | Quién | Desde cuándo |
 | --- | --- |
-| Empresas que tributan por el Impuesto sobre Sociedades | **1 de enero de 2027** |
-| Autónomos y demás obligados (IRPF, IRNR con establecimiento permanente, entidades en atribución de rentas) | **1 de julio de 2027** |
+| Empresas y autónomos que usan un programa para facturar | Adaptados **antes del 6 de octubre de 2028** |
 | Fabricantes y comercializadores de programas de facturación | Ya: desde el **29 de julio de 2025** solo pueden comercializar sistemas adaptados |
 
-El calendario original empezaba el 1 de julio de 2025. El [Real Decreto 254/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6600) lo movió a enero y julio de 2026, y el [Real Decreto-ley 15/2025](https://www.boe.es/eli/es/rdl/2025/12/02/15), convalidado por el Congreso en diciembre, lo volvió a mover a **2027**. La Agencia Tributaria lo confirma en su [nota informativa](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html).
+El calendario original empezaba el 1 de julio de 2025. El [Real Decreto 254/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6600) lo movió a enero y julio de 2026, y el [Real Decreto-ley 15/2025](https://www.boe.es/eli/es/rdl/2025/12/02/15), convalidado por el Congreso en diciembre, lo movió a 2027. Ahora el [Real Decreto-ley 43/2026](https://www.boe.es/buscar/act.php?id=BOE-A-2026-24701) lo lleva al **6 de octubre de 2028**, con un único plazo para todos. La Agencia Tributaria lo recoge en su [nota informativa](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html).
+
+> **Un matiz importante.** Un real decreto-ley está en vigor desde que se publica, pero el Congreso tiene que convalidarlo, y a 16 de diciembre de 2026 no nos consta que lo haya hecho. Si no saliera adelante, lo prudente es contar con que volverían las fechas anteriores: 1 de enero de 2027 para las empresas que pagan el Impuesto sobre Sociedades y 1 de julio de 2027 para el resto. Si ya tienes la adaptación en marcha, no la pares hasta que se confirme.
 
 Hasta tu fecha puedes adaptarte voluntariamente y hacer pruebas, pero no estás obligado. Ese margen es bueno: da tiempo a elegir bien en lugar de contratar a la carrera lo primero que te ofrezcan por teléfono.
 
@@ -44,7 +46,7 @@ La Agencia Tributaria lo resume en cuatro condiciones: para estar obligado tiene
 - Quien **factura exclusivamente a mano**, sin programa informático.
 - Quien tenga una **exención concreta** reconocida por la Agencia Tributaria.
 
-Ojo con un caso que pilla a mucha pyme: si tus facturas las emite un tercero, por ejemplo tu asesoría, **es el programa de ese tercero el que tiene que cumplir**, pero eso no te quita a ti tu obligación. Convendría que lo hables con ellos ahora, no en diciembre de 2026.
+Ojo con un caso que pilla a mucha pyme: si tus facturas las emite un tercero, por ejemplo tu asesoría, **es el programa de ese tercero el que tiene que cumplir**, pero eso no te quita a ti tu obligación. Convendría que lo hables con ellos ahora, no el mes antes de que venza el plazo.
 
 ## No existe el "programa homologado por Hacienda"
 
@@ -75,8 +77,8 @@ Lo vemos con más detalle en [Zoho y Verifactu](/servicios/zoho-verifactu/).
 1. **Averiguar con qué facturas de verdad.** A veces no es el programa oficial, sino una plantilla, una hoja de cálculo o una personalización del CRM que alguien montó hace años.
 2. **Preguntar a tu proveedor** las cinco preguntas de arriba, y guardar la respuesta.
 3. **Hablar con tu asesoría** si son ellos quienes emiten tus facturas.
-4. **Probar en 2026**, con calma, y llegar a tu fecha con el sistema rodado.
+4. **Probar con calma** y llegar a tu fecha con el sistema rodado.
 
 Y si el cambio te obliga a tocar cómo pasan las ventas a facturación, aprovecha para [conectarlo con el CRM](/servicios/integracion-erp-crm/) de una vez, en lugar de seguir tecleando lo mismo dos veces.
 
-*Esta información es general y está tomada del BOE y de la Agencia Tributaria en septiembre de 2026. No es asesoramiento fiscal: tus obligaciones concretas las confirma tu asesor.*
+*Esta información es general y está tomada del BOE y de la Agencia Tributaria, y revisada el 16 de diciembre de 2026. No es asesoramiento fiscal: tus obligaciones concretas las confirma tu asesor.*

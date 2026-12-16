@@ -98,6 +98,29 @@ const formatDateValue = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+/* Festivos nacionales: no se ofrecen en el calendario de reuniones. */
+const esFestivo = (fecha) => {
+  const fijos = ["1-1", "6-1", "1-5", "15-8", "12-10", "1-11", "6-12", "8-12", "25-12"];
+  if (fijos.includes(`${fecha.getDate()}-${fecha.getMonth() + 1}`)) return true;
+  // Viernes Santo: dos días antes del domingo de Pascua (algoritmo de Butcher)
+  const y = fecha.getFullYear(), g = y % 19, c = Math.floor(y / 100), r = y % 100;
+  const h = (19 * g + c - Math.floor(c / 4) - Math.floor((c - Math.floor((c + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (c % 4) + 2 * Math.floor(r / 4) - h - (r % 4)) % 7;
+  const n = h + l - 7 * Math.floor((g + 11 * h + 22 * l) / 451) + 114;
+  const viernes = new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1 - 2);
+  return fecha.getDate() === viernes.getDate() && fecha.getMonth() === viernes.getMonth();
+};
+
+/* Página desde la que se llega al formulario. Se lee de document.referrer, sin
+   guardar nada en el equipo: así se sabe qué páginas traen solicitudes. */
+const paginaDeOrigen = (() => {
+  try {
+    const previa = new URL(document.referrer);
+    if (previa.origin === location.origin && previa.pathname !== location.pathname) return `${previa.pathname} > ${location.pathname}`;
+  } catch { /* sin referente */ }
+  return location.pathname;
+})();
+
 if (calendarDays && meetingDateInput) {
   const dates = [];
   const cursor = new Date();
@@ -106,7 +129,7 @@ if (calendarDays && meetingDateInput) {
 
   while (dates.length < 8) {
     const weekday = cursor.getDay();
-    if (weekday !== 0 && weekday !== 6) dates.push(new Date(cursor));
+    if (weekday !== 0 && weekday !== 6 && !esFestivo(cursor)) dates.push(new Date(cursor));
     cursor.setDate(cursor.getDate() + 1);
   }
 
@@ -163,7 +186,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
 
     const data = new FormData(form);
     data.set("tipo", form.dataset.formType || "Consulta web");
-    data.set("pagina", location.pathname);
+    data.set("pagina", paginaDeOrigen);
     const submitButton = form.querySelector("button[type='submit']");
     if (status) status.textContent = "Enviando solicitud…";
     if (submitButton) submitButton.disabled = true;
@@ -179,7 +202,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
         body: data
       });
       if (!response.ok) throw new Error("Automatic delivery unavailable");
-      const lead = { tipo_formulario: form.dataset.formType || "Consulta web", pagina: location.pathname };
+      const lead = { tipo_formulario: form.dataset.formType || "Consulta web", pagina: paginaDeOrigen };
       // Formularios de descarga: al enviarse, se muestra el enlace al archivo
       const descarga = form.dataset.descarga && document.querySelector(form.dataset.descarga);
       if (descarga) {

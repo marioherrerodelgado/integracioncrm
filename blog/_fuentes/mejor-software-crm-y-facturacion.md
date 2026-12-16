@@ -5,13 +5,14 @@ descripcion: CRM y facturación en el mismo sistema o conectados: opciones, qué
 resumen: Juntar CRM y facturación evita el doble trabajo, pero no siempre conviene el todo en uno. Aquí está cuándo compensa cada camino, con las fechas de Verifactu en la mano.
 categoria: Automatización
 fecha: 2026-09-19
+actualizado: 2026-12-16
 relacionados: /servicios/integracion-erp-crm/, /servicios/zoho-books/, /servicios/zoho-verifactu/
 pregunta: ¿Es mejor un programa que haga CRM y facturación, o dos conectados?
 respuesta: Depende de qué tengáis ya. Si no hay nada montado, un sistema que haga las dos cosas evita integraciones. Si ya tenéis un programa de facturación que funciona y cumple, casi siempre sale mejor conectarlo al CRM que sustituirlo.
 pregunta: ¿Se puede facturar desde el CRM?
 respuesta: Un CRM no es un programa de facturación. Lo habitual es que el CRM genere el presupuesto y que la factura la emita la aplicación de facturación, con los datos viajando solos entre las dos.
 pregunta: ¿Qué cambia con Verifactu?
-respuesta: Desde el 1 de enero de 2027 para empresas y el 1 de julio de 2027 para autónomos, el programa con el que factures debe generar registros encadenados e inalterables. Eso afecta a quien factura con plantillas o personalizaciones del CRM.
+respuesta: El programa con el que factures debe generar registros encadenados e inalterables. Según la Agencia Tributaria, hay que estar adaptado antes del 6 de octubre de 2028, un plazo que a 16 de diciembre de 2026 está pendiente de convalidación en el Congreso. Eso afecta a quien factura con plantillas o personalizaciones del CRM.
 ---
 "Un programa que haga CRM y facturación" es una de las peticiones más repetidas, y casi siempre esconde el mismo problema: alguien teclea dos veces cada venta. Primero en el CRM, cuando se gana, y otra vez en el programa de facturación, cuando toca cobrar.
 
@@ -21,7 +22,7 @@ Se arregla, pero no siempre de la misma manera.
 
 **Un CRM no es un programa de facturación.** Puede generar presupuestos y pedidos, e incluso sacar un PDF con pinta de factura, pero la emisión de facturas tiene requisitos fiscales propios: numeración, series, conservación e inalterabilidad.
 
-Y eso importa más que nunca, porque con **Verifactu** el programa con el que factures tendrá que generar un registro encadenado por cada factura. Las fechas en vigor son **1 de enero de 2027** para empresas y **1 de julio de 2027** para autónomos. Si hoy facturas con una plantilla o con una personalización del CRM, eso es justo lo que hay que replantear. Lo contamos en [Zoho y Verifactu](/servicios/zoho-verifactu/).
+Y eso importa más que nunca, porque con **Verifactu** el programa con el que factures tendrá que generar un registro encadenado por cada factura. Según la Agencia Tributaria, hay que estar adaptado antes del **6 de octubre de 2028**, aunque ese plazo está pendiente de que el Congreso lo convalide: si no saliera adelante, lo prudente es contar con que volverían las fechas de 2027. Si hoy facturas con una plantilla o con una personalización del CRM, eso es justo lo que hay que replantear. Lo contamos en [Zoho y Verifactu](/servicios/zoho-verifactu/).
 
 ## Los tres caminos posibles
 

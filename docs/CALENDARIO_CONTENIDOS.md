@@ -14,7 +14,7 @@ Estado: ✅ publicado · ✍️ siguiente · ⏳ pendiente · ⚠️ requiere re
 | 4 | ✅ | Cómo automatizar un CRM sin complicar el proceso | automatización crm | Automatización |
 | 5 | ✅ | Cómo automatizar las matrículas de un centro de formación | automatizar matrículas | Pilar formación · checklist |
 | 6 | ✅ | Cómo pasar de Excel a un CRM sin perder datos | pasar de excel a crm | Migración de CRM |
-| 7 | ⏳ ⚠️ | Cómo gestionar la formación bonificada FUNDAE con un CRM | gestión formación bonificada fundae | Formación bonificada |
+| 7 | ✅ | FUNDAE: plazos de comunicación y documentos que hay que guardar | fundae plazo comunicación curso | Formación bonificada |
 | 8 | ⏳ | WhatsApp Business API con Zoho CRM: qué se puede hacer | whatsapp zoho crm | WhatsApp con CRM |
 | 9 | ✅ | Cuánto cuesta implantar Zoho CRM (y de qué depende) | cuánto cuesta implantar zoho crm | Diagnóstico gratuito |
 | 10 | ⏳ ⚠️ | Certificados de profesionalidad: qué documentación controlar | gestión certificados de profesionalidad | Certificados |

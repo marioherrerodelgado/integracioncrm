@@ -3,6 +3,10 @@
   "name": "integracioncrm",
   "main": "worker.js",
   "compatibility_date": "2026-09-15",
+  // La copia de producción en *.workers.dev duplicaba la web para los buscadores.
+  // Las vistas previas de cada rama siguen activas (Cloudflare las sirve con noindex).
+  "workers_dev": false,
+  "preview_urls": true,
   // Supabase: URL y clave publishable. Las dos son públicas (la clave es la misma
   // que usa el panel en el navegador); lo que se puede hacer con ella lo limita la
   // base de datos (función registrar_contacto y RLS). No hace falta ningún secreto.

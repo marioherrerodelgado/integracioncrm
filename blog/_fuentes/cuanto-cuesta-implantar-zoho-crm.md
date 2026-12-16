@@ -7,7 +7,7 @@ categoria: Zoho CRM
 fecha: 2026-12-16
 relacionados: /servicios/implementacion-zoho-crm/, /servicios/precios-zoho/, /consultor-zoho-crm/
 pregunta: ¿Cuánto cuesta implantar Zoho CRM en una pyme?
-respuesta: Con nosotros, un proyecto pequeño cuesta entre 5.000 y 8.000 €, uno medio entre 8.000 y 15.000 € y uno grande más de 30.000 €. Son rangos orientativos, sin IVA ni licencias. El presupuesto cerrado sale después de una primera revisión, que no tiene coste.
+respuesta: Con nosotros, un proyecto pequeño cuesta entre 4.500 y 6.500 €, uno medio entre 8.000 y 15.000 € y uno grande más de 30.000 €. Son rangos orientativos, sin IVA ni licencias. El presupuesto cerrado sale después de una primera revisión, que no tiene coste.
 pregunta: ¿Las licencias de Zoho están incluidas en el precio?
 respuesta: No. Las contratas directamente con Zoho, a su precio. No revendemos licencias ni cobramos comisión por ellas, así que nuestro presupuesto es solo trabajo.
 pregunta: ¿Puedo implantar Zoho CRM sin contratar a nadie?
@@ -23,11 +23,11 @@ Pides presupuesto para implantar Zoho CRM y te contestan «depende». Es verdad,
 
 | Proyecto | Para quién | Precio orientativo |
 | --- | --- | --- |
-| Pequeño | Hasta 5 usuarios y un solo proceso de venta | **5.000 – 8.000 €** |
+| Pequeño | Hasta 5 usuarios y un solo proceso de venta | **4.500 – 6.500 €** |
 | Medio | De 5 a 20 usuarios, con automatizaciones y una o dos integraciones | **8.000 – 15.000 €** |
 | Grande | Zoho One en varias áreas, un ERP o un portal a medida | **Más de 30.000 €** |
 
-Sin IVA y sin licencias. Entre el medio y el grande hay proyectos intermedios: lo que decide es cuántos sistemas hay que conectar. El precio definitivo es un presupuesto cerrado por fases, después de una primera revisión sin coste.
+Sin IVA y sin licencias. Entre un tramo y el siguiente hay proyectos intermedios: lo que decide es cuántos sistemas hay que conectar. El precio definitivo es un presupuesto cerrado por fases, después de una primera revisión sin coste.
 
 ## Qué incluye cada tamaño
 
@@ -93,7 +93,7 @@ Dos ejemplos con Zoho CRM Profesional, sumando nuestro trabajo y las licencias:
 
 | Equipo | Implantación | Licencias del año | Total del primer año |
 | --- | --- | --- | --- |
-| 5 personas, proyecto pequeño | 5.000 – 8.000 € | 1.380 € | **6.380 – 9.380 €** |
+| 5 personas, proyecto pequeño | 4.500 – 6.500 € | 1.380 € | **5.880 – 7.880 €** |
 | 15 personas, proyecto medio | 8.000 – 15.000 € | 4.140 € | **12.140 – 19.140 €** |
 
 A partir del segundo año quedan las licencias y el soporte que decidáis contratar.

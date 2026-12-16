@@ -87,12 +87,12 @@ En un centro, la diferencia son los profesores. Si están en nómina y solo entr
 
 Un ejemplo inventado, con precios reales: 20 personas en nómina, de las que 8 usarían Zoho.
 
-| Opción | Cuenta | Al mes |
-| --- | --- | --- |
-| Zoho One, todos los empleados | 20 × 37 € | 740 € |
-| Zoho One, usuario flexible | 8 × 90 € | 720 € |
-| CRM Profesional, Desk Estándar y Sign Estándar para 8, más Books Estándar | 8 × 47 € + 10 € | 386 € |
-| Solo CRM Profesional | 8 × 23 € | 184 € |
+| Al mes | Opción |
+| --- | --- |
+| **740 €** | Zoho One para los 20 empleados (20 × 37 €) |
+| **720 €** | Zoho One flexible para 8 (8 × 90 €) |
+| **386 €** | CRM Profesional, Desk Estándar y Sign Estándar para 8 (8 × 47 €), más Books (10 €) |
+| **184 €** | Solo CRM Profesional para 8 (8 × 23 €) |
 
 La tercera opción trae menos aplicaciones y un CRM de nivel inferior, pero cuesta poco más de la mitad. La regla para elegir está en [Zoho One: precios y cuándo compensa](/servicios/zoho-one/), y todas las tarifas en [precios de Zoho](/servicios/precios-zoho/). Los consultamos el 16 de diciembre de 2026. La implantación va aparte.
 

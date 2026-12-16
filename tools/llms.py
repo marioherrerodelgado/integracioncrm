@@ -16,7 +16,7 @@ def linea(ruta):
     return f"- [{t}]({B}{ruta}): {d}"
 
 def rutas(patron):
-    return sorted("/" + p.replace("index.html", "") for p in glob.glob(patron))
+    return sorted("/" + p.replace("\\", "/").replace("index.html", "") for p in glob.glob(patron))
 
 formacion = ["/consultoria-centros-formacion/", "/servicios/crm-academias-oposiciones/", "/servicios/crm-certificados-profesionalidad/",
              "/servicios/crm-formacion-subvencionada/", "/servicios/gestion-formacion-bonificada/", "/servicios/captacion-alumnos-centros-formacion/",

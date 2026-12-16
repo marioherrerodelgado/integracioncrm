@@ -1072,8 +1072,8 @@ body:has(.cookie-banner) .whatsapp, body:has(.main-nav.open) .whatsapp { opacity
 @media (max-width: 520px) { .autor-caja { grid-template-columns: 1fr; } }
 
 /* Enlaces dentro de párrafos y listas del contenido: antes no se distinguían del texto */
-.prose-section p a:not(.button):not(.text-link), .prose-section li p a:not(.button), .check-list li a { color: #0f7a4d; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .prose-section p a:not(.button):not(.text-link):hover, .check-list li a:hover { color: var(--ink); } }
+.prose-section p a:not(.button):not(.text-link), .prose-section li p a:not(.button), .check-list li a, .prose-section ul:not(.check-list) li > a, .prose .legal-table a { color: #0f7a4d; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .prose-section p a:not(.button):not(.text-link):hover, .check-list li a:hover, .prose-section ul:not(.check-list) li > a:hover, .prose .legal-table a:hover { color: var(--ink); } }
 
 /* Los hijos de la rejilla de contenido no pueden ensanchar la columna (tablas en móvil) */
 .detail-layout > * { min-width: 0; }

@@ -50,6 +50,8 @@ En Zoho CRM, lo más habitual es escribir funciones en Deluge que llaman a la AP
 
 Otra opción es usar una plataforma intermedia como Make o n8n, útil cuando intervienen más sistemas además del CRM y Moodle. Lo comparamos en [automatizar Zoho CRM con Make y n8n](/integraciones/zoho-make-n8n/).
 
+Y hay una tercera: una extensión de pago del Marketplace de Zoho, [Zoho CRM 2 Moodle](https://marketplace.zoho.com/app/crm/moodle-advanced-extension-for-zoho-crm), hecha por un tercero. Sincroniza alumnos, cursos, matrículas y notas, y pide la edición Empresa, Ultimate, CRM Plus o Zoho One. Merece la pena probarla antes de encargar un desarrollo si vuestro proceso es sencillo.
+
 ## El detalle que rompe la mayoría de integraciones
 
 **Cómo se identifica a la misma persona en los dos sistemas.** Usar solo el correo electrónico parece lógico, pero falla en cuanto alguien lo cambia, se equivoca al escribirlo o usa el mismo correo para dos alumnos, algo frecuente en familias.

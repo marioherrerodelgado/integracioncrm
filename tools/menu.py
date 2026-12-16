@@ -17,6 +17,7 @@ FLECHA = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-
 MENU = [
     ("Servicios", [
         ("/crm-a-medida/", "CRM y portales a medida"),
+        ("/servicios/portal-de-clientes/", "Portal de clientes"),
         ("/servicios/implementacion-zoho-crm/", "Implementación de Zoho CRM"),
         ("/consultor-zoho-crm/", "Consultor de Zoho"),
         ("/servicios/zoho/", "Aplicaciones Zoho"),
@@ -36,6 +37,7 @@ MENU = [
         ("/integraciones/zoho-microsoft/", "Microsoft 365, Outlook y Teams"),
         ("/integraciones/zoho-navision-business-central/", "Navision y Business Central"),
         ("/integraciones/zoho-holded/", "Holded y facturación"),
+        ("/integraciones/zoho-claude-chatgpt/", "Claude y ChatGPT"),
         ("/integraciones/centralita-zoho-crm/", "Centralita virtual"),
         ("/blog/whatsapp-zoho-crm-woztell-sibila-eazybe/", "WhatsApp: Woztell, Sibila, Eazybe"),
         ("/integraciones/zoho-wordpress/", "WordPress"),

@@ -59,7 +59,7 @@ Importa más de lo que parece, sobre todo si trabajas con datos de salud, menore
 
 ## Entonces, ¿cuál?
 
-- **Equipo comercial pequeño con embudo simple:** Pipedrive o Zoho. Pipedrive se monta antes, Zoho sale más barato en cuanto necesitas automatizar.
+- **Equipo comercial pequeño con embudo simple:** Pipedrive o Zoho. Pipedrive se monta antes, Zoho sale más barato en cuanto necesitas automatizar. Si sois dos o tres, mira también [Bigin, el CRM pequeño de Zoho](/blog/zoho-crm-vs-bigin/).
 - **Muchos usuarios y presupuesto ajustado:** Bitrix24, por el precio plano, si aceptas sus saltos de plan.
 - **Proceso poco convencional y equipo no técnico:** monday, contando bien los puestos.
 - **Marketing y ventas muy integrados, con presupuesto:** HubSpot, sabiendo lo del alta obligatoria.

@@ -18,8 +18,10 @@ MENU = [
     ("Servicios", [
         ("/crm-a-medida/", "CRM y portales a medida"),
         ("/servicios/implementacion-zoho-crm/", "Implementación de Zoho CRM"),
+        ("/consultor-zoho-crm/", "Consultor de Zoho"),
         ("/servicios/zoho/", "Aplicaciones Zoho"),
         ("/servicios/zoho-one/", "Zoho One"),
+        ("/servicios/zoho-verifactu/", "Verifactu con Zoho"),
         ("/servicios/automatizacion-crm/", "Automatización de procesos"),
         ("/servicios/integraciones-api/", "Integraciones API y webhooks"),
         ("/servicios/migracion-crm/", "Migración de CRM"),
@@ -64,7 +66,7 @@ def seccion_de(url):
         return "Sectores"
     if url.startswith("/integraciones/"):
         return "Integraciones"
-    if url.startswith(("/servicios/", "/crm-para-pymes/", "/consultor-zoho-crm-madrid/", "/consultor-zoho-crm-")):
+    if url.startswith(("/servicios/", "/crm-para-pymes/", "/consultor-zoho-crm")):
         return "Servicios"
     return None
 

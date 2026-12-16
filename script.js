@@ -24,17 +24,21 @@ const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY >
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
-menuButton?.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!open));
-  navigation?.classList.toggle("open", !open);
-});
+const ponerMenu = (abierto) => {
+  menuButton?.setAttribute("aria-expanded", String(abierto));
+  navigation?.classList.toggle("open", abierto);
+};
+menuButton?.addEventListener("click", () => ponerMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => ponerMenu(false)));
 
-navigation?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuButton?.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("open");
-  });
+// El menú del móvil también se cierra al tocar fuera o con Escape
+document.addEventListener("click", (e) => {
+  if (navigation?.classList.contains("open") && !header?.contains(e.target)) ponerMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !navigation?.classList.contains("open")) return;
+  ponerMenu(false);
+  menuButton?.focus();
 });
 
 document.querySelectorAll("[data-year]").forEach((element) => {
@@ -511,6 +515,11 @@ if (conSubmenu.length) {
     item.classList.add("abierto");
     item.querySelector(".sub-toggle").setAttribute("aria-expanded", "true");
     item.querySelector(".submenu").hidden = false;
+    // En el móvil, al cerrarse el anterior todo se desplaza: se deja arriba el
+    // que se acaba de abrir, para no perderlo de vista.
+    if (!escritorio() && navigation) {
+      navigation.scrollTop += item.getBoundingClientRect().top - navigation.getBoundingClientRect().top - 12;
+    }
   };
 
   conSubmenu.forEach((item) => {
@@ -535,9 +544,11 @@ if (conSubmenu.length) {
       temporizador = setTimeout(() => cerrar(item), 180);
     });
 
-    // El foco saliendo del grupo lo cierra: es lo que espera quien navega con tabulador
+    // El foco saliendo del grupo lo cierra: es lo que espera quien navega con tabulador.
+    // Solo en escritorio: en el móvil el grupo se cerraba al apoyar el dedo en otro,
+    // el menú se encogía antes de levantarlo y la pulsación se perdía.
     item.addEventListener("focusout", (e) => {
-      if (!item.contains(e.relatedTarget)) cerrar(item);
+      if (escritorio() && !item.contains(e.relatedTarget)) cerrar(item);
     });
     panel.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { cerrar(item); boton.focus(); }

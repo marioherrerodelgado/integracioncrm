@@ -19,7 +19,7 @@ def rutas(patron):
     return sorted("/" + p.replace("\\", "/").replace("index.html", "") for p in glob.glob(patron))
 
 formacion = ["/consultoria-centros-formacion/", "/servicios/crm-academias-oposiciones/", "/servicios/crm-certificados-profesionalidad/",
-             "/servicios/crm-formacion-subvencionada/", "/servicios/gestion-formacion-bonificada/", "/servicios/captacion-alumnos-centros-formacion/",
+             "/servicios/crm-formacion-subvencionada/", "/servicios/gestion-formacion-bonificada/", "/servicios/crm-fundae-sepe-raices/", "/servicios/captacion-alumnos-centros-formacion/",
              "/servicios/integracion-moodle-crm/", "/servicios/integracion-zoom-crm/", "/checklist-crm-centros-formacion/"]
 servicios = ["/servicios/implementacion-zoho-crm/", "/servicios/zoho/", "/servicios/zoho-one/", "/servicios/precios-zoho/", "/servicios/zoho-verifactu/", "/servicios/automatizacion-crm/", "/servicios/chatbots-crm/", "/servicios/integraciones-api/", "/servicios/integracion-erp-crm/",
              "/servicios/datos-reporting-crm/", "/servicios/migracion-crm/", "/servicios/integracion-whatsapp-crm/",

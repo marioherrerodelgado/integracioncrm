@@ -16,7 +16,7 @@ Estado: ✅ publicado · ✍️ siguiente · ⏳ pendiente · ⚠️ requiere re
 | 6 | ✅ | Cómo pasar de Excel a un CRM sin perder datos | pasar de excel a crm | Migración de CRM |
 | 7 | ⏳ ⚠️ | Cómo gestionar la formación bonificada FUNDAE con un CRM | gestión formación bonificada fundae | Formación bonificada |
 | 8 | ⏳ | WhatsApp Business API con Zoho CRM: qué se puede hacer | whatsapp zoho crm | WhatsApp con CRM |
-| 9 | ⏳ | Cuánto cuesta implantar Zoho CRM (y de qué depende) | cuánto cuesta implantar zoho crm | Diagnóstico gratuito |
+| 9 | ✅ | Cuánto cuesta implantar Zoho CRM (y de qué depende) | cuánto cuesta implantar zoho crm | Diagnóstico gratuito |
 | 10 | ⏳ ⚠️ | Certificados de profesionalidad: qué documentación controlar | gestión certificados de profesionalidad | Certificados |
 | 11 | ⏳ | Cómo reducir el abandono de alumnos con datos del CRM | abandono alumnos formación online | Academias · Moodle |
 | 12 | ⏳ | Zoho One para centros de formación: qué aplicaciones usar | zoho one educación | Zoho CRM y Zoho One |

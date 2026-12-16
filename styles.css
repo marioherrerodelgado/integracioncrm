@@ -1016,6 +1016,21 @@ body { background: none; }
 .articulo .nota p + p { margin-top: 10px; }
 .articulo .tabla { margin: 28px 0 32px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-bright); }
 .articulo table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+/* Las tablas de dos columnas caben en el móvil: sin esto había que arrastrarlas
+   de lado y la segunda columna, que suele ser la respuesta, quedaba fuera. */
+@media (max-width: 620px) {
+  .articulo table:not(:has(tr > :nth-child(3))), .legal-table:not(:has(tr > :nth-child(3))) { min-width: 0; }
+  /* Las más anchas llevan una sombra en el borde mientras quede tabla por ver */
+  .table-scroll, .articulo .tabla {
+    --base: var(--paper);
+    background: linear-gradient(90deg, var(--base) 35%, transparent) 0 0 / 44px 100% no-repeat local,
+      linear-gradient(270deg, var(--base) 35%, transparent) 100% 0 / 44px 100% no-repeat local,
+      linear-gradient(90deg, rgba(7,17,31,.16), transparent) 0 0 / 15px 100% no-repeat scroll,
+      linear-gradient(270deg, rgba(7,17,31,.16), transparent) 100% 0 / 15px 100% no-repeat scroll, var(--base);
+  }
+  .articulo .tabla { --base: var(--paper-bright); }
+  .number-list li { grid-template-columns: 26px 1fr; gap: 12px; padding: 22px 0; }
+}
 .articulo th, .articulo td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .articulo th { color: var(--ink); background: rgba(7,17,31,.03); font-weight: 750; }
 .articulo tr:last-child td { border-bottom: 0; }

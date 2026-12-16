@@ -61,7 +61,7 @@ Zoho empieza a compensar cuando:
 - **Necesitáis procesos propios**: comités de precios, aprobaciones, flujos de exclusivas, seguimiento de captadores con objetivos.
 - **Queréis una sola herramienta para todo**: facturación, firma, atención, proyectos y analítica con [Zoho One](/servicios/zoho-one/).
 - **Tenéis varias marcas o sociedades** y necesitáis separar datos y permisos con finura.
-- **Ya tenéis un CRM del sector que funciona** y lo que falta es conectarlo con contabilidad, centralita o WhatsApp. Eso lo hacemos sin tocar su CRM: mira [centralita e Inmovilla](/integraciones/centralita-inmovilla/), [Inmotek](/integraciones/centralita-inmotek/) o [Mobilia](/integraciones/centralita-mobilia/).
+- **Ya tenéis un CRM del sector que funciona** y lo que falta es conectarlo con contabilidad, centralita o WhatsApp. Eso lo hacemos sin tocar su CRM: mira [centralita e Inmovilla](/integraciones/centralita-inmovilla/), [Inmotek](/integraciones/centralita-inmotek/), [IAGestión](/integraciones/centralita-iagestion/) o [Mobilia](/integraciones/centralita-mobilia/).
 
 ## Cómo decidir en diez minutos
 

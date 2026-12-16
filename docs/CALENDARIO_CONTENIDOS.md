@@ -14,14 +14,14 @@ Estado: ✅ publicado · ✍️ siguiente · ⏳ pendiente · ⚠️ requiere re
 | 4 | ✅ | Cómo automatizar un CRM sin complicar el proceso | automatización crm | Automatización |
 | 5 | ✅ | Cómo automatizar las matrículas de un centro de formación | automatizar matrículas | Pilar formación · checklist |
 | 6 | ✅ | Cómo pasar de Excel a un CRM sin perder datos | pasar de excel a crm | Migración de CRM |
-| 7 | ⏳ ⚠️ | Cómo gestionar la formación bonificada FUNDAE con un CRM | gestión formación bonificada fundae | Formación bonificada |
+| 7 | ✅ | FUNDAE: plazos de comunicación y documentos que hay que guardar | fundae plazo comunicación curso | Formación bonificada |
 | 8 | ⏳ | WhatsApp Business API con Zoho CRM: qué se puede hacer | whatsapp zoho crm | WhatsApp con CRM |
 | 9 | ✅ | Cuánto cuesta implantar Zoho CRM (y de qué depende) | cuánto cuesta implantar zoho crm | Diagnóstico gratuito |
 | 10 | ⏳ ⚠️ | Certificados de profesionalidad: qué documentación controlar | gestión certificados de profesionalidad | Certificados |
 | 11 | ⏳ | Cómo reducir el abandono de alumnos con datos del CRM | abandono alumnos formación online | Academias · Moodle |
-| 12 | ⏳ | Zoho One para centros de formación: qué aplicaciones usar | zoho one educación | Zoho CRM y Zoho One |
+| 12 | ✅ | Zoho One para centros de formación: qué aplicaciones usar | zoho one educación | Zoho CRM y Zoho One |
 | 13 | ⏳ | Cómo responder a un lead en menos de 5 minutos (sin estar pendiente) | tiempo de respuesta leads | Automatización |
-| 14 | ⏳ | Qué medir en un centro de formación: 10 indicadores para dirección | kpi centro de formación | Datos y reporting |
+| 14 | ✅ | Qué medir en un centro de formación: 10 indicadores para dirección | kpi centro de formación | Datos y reporting |
 | 15 | ✅ | Zoho CRM o Bigin: cuál elegir y cuándo dar el salto | zoho crm vs bigin | Precios de Zoho · Implementación |
 
 ## Notas para los marcados con ⚠️

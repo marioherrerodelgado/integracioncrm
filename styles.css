@@ -1010,7 +1010,7 @@ body { background: none; }
 .articulo a:not(.button) { color: #0f7a4d; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .articulo h2 { margin: 64px 0 20px; font: 750 clamp(28px, 3.4vw, 38px)/1.15 var(--display); letter-spacing: -.04em; scroll-margin-top: 100px; }
 .articulo h3 { margin: 36px 0 12px; font: 750 22px/1.25 var(--display); letter-spacing: -.02em; scroll-margin-top: 100px; }
-.articulo code { padding: 2px 6px; background: rgba(7,17,31,.06); border-radius: 6px; font: 600 .86em/1.4 var(--mono); overflow-wrap: anywhere; }
+.articulo code, .prose code { padding: 2px 6px; background: rgba(7,17,31,.06); border-radius: 6px; font: 600 .86em/1.4 var(--mono); overflow-wrap: anywhere; }
 .articulo .nota { margin: 30px 0; padding: 18px 22px; background: rgba(41,199,130,.08); border-left: 3px solid var(--mint-dark); border-radius: 0 12px 12px 0; }
 .articulo .nota p { margin: 0; color: #24463a; font-size: 16px; line-height: 1.65; }
 .articulo .nota p + p { margin-top: 10px; }

@@ -255,7 +255,7 @@ def pagina_indice(todos, cabecera, pie):
     categorias = sorted({a["categoria"] for a in todos})
     main = f'''<main id="contenido">
     <section class="page-hero"><div class="container" data-reveal>{vis}<h1><span class="h1-clave">Blog de CRM y automatización</span>Lo que aprendemos <em>implantando CRM de verdad.</em></h1><p class="page-lead">Artículos prácticos sobre Zoho, HubSpot, automatización e integraciones, con especial atención a centros de formación. Sin teoría de folleto: lo que funciona, lo que falla y por qué.</p><div class="mini-proof">{"".join(f"<span>{e(c)}</span>" for c in categorias)}</div></div></section>
-    <section class="section blog-lista"><div class="container"><div class="related-grid blog-grid">{"".join(tarjeta(a) for a in todos)}</div>{CTAS["checklist"]}</div></section>
+    <section class="section blog-lista"><div class="container"><div class="related-grid blog-grid">{"".join(tarjeta(a) for a in todos)}</div>{CTAS["checklist"].replace("<h3>", "<h2>").replace("</h3>", "</h2>")}</div></section>
   '''
     return url, cabeza(url, "Blog de CRM, Zoho y automatización | IntegraciónCRM", desc, ld, "website") + cabecera + main + pie
 

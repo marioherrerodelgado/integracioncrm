@@ -1041,7 +1041,7 @@ body { background: none; }
 @media (hover: hover) and (pointer: fine) { .articulo-indice a:hover { color: #0f7a4d !important; } }
 .articulo-cta { margin: 44px 0; padding: 28px; background: var(--ink); border-radius: 20px; }
 .articulo-cta .eyebrow { color: #8fa1b4; }
-.articulo-cta h3 { margin: 0 0 8px; color: white; font: 750 24px/1.2 var(--display); }
+.articulo-cta h2, .articulo-cta h3 { margin: 0 0 8px; color: white; font: 750 24px/1.2 var(--display); }
 .articulo-cta p:not(.eyebrow) { margin: 0 0 20px; color: #9eafc0; font-size: 15px; }
 .articulo-cta .button { background: white; color: var(--ink); border-color: white; }
 .articulo .faq-list { margin-top: 8px; }
@@ -1292,3 +1292,12 @@ body:has(.cookie-banner) .subir, body:has(.main-nav.open) .subir { opacity: 0; p
 .capa-medio span { color: #b9c6d3; }
 .capa-base { background: var(--paper); }
 @media (max-width: 560px) { .capa-fila { grid-template-columns: 1fr; } }
+
+/* Índice de integraciones agrupado por tipo */
+.indice-grupos ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.indice-grupos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 650; text-decoration: none; }
+.indice-grupos a:hover, .indice-grupos a:focus-visible { border-color: var(--verde-texto); color: var(--verde-texto); }
+.grupo-integraciones { margin-top: 72px; scroll-margin-top: 96px; }
+.grupo-integraciones > h2 { font-size: clamp(28px, 3.2vw, 38px); }
+.grupo-integraciones > p { max-width: 640px; margin: 12px 0 26px; color: var(--muted); font-size: 17px; }
+@media (max-width: 700px) { .grupo-integraciones { margin-top: 52px; } }

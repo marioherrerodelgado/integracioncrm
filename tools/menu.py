@@ -64,13 +64,20 @@ ENLACES = [("/casos/", "Casos"), ("/blog/", "Blog"), ("/sobre-nosotros/", "Sobre
 # idioma y las etiquetas hreflang. Las demás enlazan a la portada en inglés.
 PAREJAS = {
     "/": "/en/",
-    "/consultor-zoho-crm/": "/en/zoho-consultant-spain/",
+    "/consultor-zoho-crm/": "/en/zoho-consultant/",
+    "/crm-a-medida/": "/en/custom-zoho-portals/",
+    "/servicios/migracion-crm/": "/en/migrate-to-zoho-crm/",
+    "/casos/": "/en/case-studies/",
     "/integraciones/": "/en/zoho-integrations/",
     "/servicios/zoho-verifactu/": "/en/verifactu-zoho/",
     "/auditoria-crm-gratis/": "/en/free-crm-audit/",
 }
 INVERSAS = {en: es for es, en in PAREJAS.items()}
-MENU_EN = [("/en/zoho-consultant-spain/", "Zoho consultant"), ("/en/zoho-integrations/", "Integrations"), ("/en/verifactu-zoho/", "Verifactu")]
+# Público: Estados Unidos, y también Reino Unido e Irlanda. Verifactu se queda publicada
+# para quien factura en España, pero fuera del menú y del pie en inglés.
+MENU_EN = [("/en/zoho-consultant/", "Zoho consultant"), ("/en/zoho-integrations/", "Integrations"), ("/en/migrate-to-zoho-crm/", "Migration"),
+           ("/en/custom-zoho-portals/", "Custom portals"), ("/en/case-studies/", "Case studies")]
+PIE_EN = MENU_EN + [("/en/zoho-quickbooks-integration/", "Zoho and QuickBooks"), ("/en/free-crm-audit/", "Free CRM audit")]
 
 # Páginas que no están en un desplegable pero pertenecen a una sección
 FORMACION = ("/consultoria-centros-formacion/", "/checklist-crm-centros-formacion/", "/servicios/crm-", "/servicios/gestion-formacion",
@@ -158,14 +165,13 @@ LEGAL = [("/aviso-legal/", "Aviso legal"), ("/privacidad/", "Privacidad"), ("/co
 LINKEDIN = "https://www.linkedin.com/in/marioherrerod/"
 
 def pie_en(url):
-    enlaces = "".join(f'<li><a href="{u}"{ACTUAL if u == url else ""}>{t}</a></li>' for u, t in MENU_EN + [("/en/free-crm-audit/", "Free CRM audit")])
+    enlaces = "".join(f'<li><a href="{u}"{ACTUAL if u == url else ""}>{t}</a></li>' for u, t in PIE_EN)
     return ('<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-marca">'
             '<a class="brand" href="/en/"><img class="brand-logo" src="/brand/integracioncrm/logos/integracioncrm_logo_primary.svg" width="893" height="208" alt="IntegraciónCRM" loading="lazy" decoding="async"/></a>'
-            '<p class="footer-claim">We set up, connect and automate Zoho CRM for companies in Spain and Latin America.</p>'
-            '<p class="footer-contacto"><a href="tel:+34677806921">+34 677 80 69 21</a>'
-            '<a href="mailto:info@integracioncrm.com">info@integracioncrm.com</a>'
+            '<p class="footer-claim">We set up, connect and extend Zoho CRM, so your team stops typing the same thing twice.</p>'
+            '<p class="footer-contacto"><a href="mailto:info@integracioncrm.com">info@integracioncrm.com</a>'
             f'<a href="{LINKEDIN}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p>'
-            '<p class="footer-lugar">Madrid, Spain</p></div>'
+            '<p class="footer-lugar">English and Spanish · Remote projects</p></div>'
             f'<nav class="footer-col" aria-label="Services"><h2>Services</h2><ul>{enlaces}</ul></nav></div>'
             '<div class="footer-barra"><p>© <span data-year></span> IntegraciónCRM · Mario Herrero Delgado</p>'
             '<p><a href="/aviso-legal/" hreflang="es">Legal notice (ES)</a> · <a href="/privacidad/" hreflang="es">Privacy (ES)</a> · <a href="/cookies/" hreflang="es">Cookies (ES)</a></p></div></div></footer>')

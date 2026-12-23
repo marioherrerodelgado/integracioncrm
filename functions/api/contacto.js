@@ -107,6 +107,8 @@ export async function onRequestPost({ request, env }) {
   if (!input.consentimiento) return json({ ok: false, error: "Falta el consentimiento" }, 400);
 
   const data = {
+    // Otra web que envía sus solicitudes a este panel. Vacío: integracioncrm.com
+    marca: clean(input.marca, 60),
     tipo: clean(input.tipo, 100),
     nombre: clean(input.nombre, 120),
     email: clean(input.email, 180),
@@ -149,9 +151,9 @@ export async function onRequestPost({ request, env }) {
           to: "info@integracioncrm.com",
           from: "formularios@integracioncrm.com",
           replyTo: data.email,
-          subject: `${data.tipo || "Nueva solicitud web"} — ${data.nombre}`,
+          subject: `${data.marca ? `[${data.marca}] ` : ""}${data.tipo || "Nueva solicitud web"} — ${data.nombre}`,
           text: Object.entries(data).filter(([, value]) => value).map(([key, value]) => `${key}: ${value}`).join("\n"),
-          html: `<h2>Nueva solicitud desde integracioncrm.com</h2><table>${rows}</table>`
+          html: `<h2>Nueva solicitud desde ${escapeHtml(data.marca || "integracioncrm.com")}</h2><table>${rows}</table>`
         });
         messageId = result.messageId;
         notified = true;

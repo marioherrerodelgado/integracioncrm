@@ -365,8 +365,8 @@ const buildBanner = () => {
   banner.setAttribute("aria-label", EN ? "Cookie consent" : "Consentimiento de cookies");
   const herramientas = CLARITY_ID ? "Google Analytics y Microsoft Clarity" : "Google Analytics";
   const textos = EN
-    ? [`We use ${herramientas.replace(" y ", " and ")} cookies to see which pages are visited and how they are used. They are only set if you accept them, and you can change your mind at any time.`, "More about cookies (in Spanish)", "Reject", "Accept"]
-    : [`Usamos cookies de ${herramientas} para saber qué páginas se visitan y cómo se usan. Solo se instalan si las aceptas y puedes cambiar de opinión cuando quieras.`, "Más información sobre las cookies", "Rechazar", "Aceptar"];
+    ? [`We use ${herramientas.replace(" y ", " and ")} cookies to measure visits, only if you accept them.`, "More about cookies (in Spanish)", "Reject", "Accept"]
+    : [`Usamos cookies de ${herramientas} para medir las visitas, solo si las aceptas.`, "Más información sobre las cookies", "Rechazar", "Aceptar"];
   banner.innerHTML = `<p>${textos[0]} <a href="/cookies/">${textos[1]}</a>.</p>`
     + '<div class="cookie-actions">'
     + `<button type="button" class="button button-ghost" data-consent="rejected">${textos[2]}</button>`
@@ -1026,9 +1026,9 @@ if (!document.querySelector(".whatsapp")) {
   whatsapp.href = "https://wa.me/marioxherrero";
   whatsapp.target = "_blank";
   whatsapp.rel = "noopener noreferrer";
-  whatsapp.setAttribute("aria-label", "Escríbenos por WhatsApp al usuario @marioxherrero (se abre en una ventana nueva)");
+  whatsapp.setAttribute("aria-label", EN ? "WhatsApp Chat with Mario (opens in a new window)" : "WhatsApp Hablar con Mario (se abre en una ventana nueva)");
   whatsapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="/iconos.svg#i-whatsapp"/></svg>'
-    + '<span aria-hidden="true">WhatsApp<small>@marioxherrero</small></span>';
+    + `<span aria-hidden="true">WhatsApp <small>${EN ? "Chat with Mario" : "Hablar con Mario"}</small></span>`;
   document.body.appendChild(whatsapp);
 }
 
@@ -1040,10 +1040,21 @@ const RUTA = location.pathname;
 if (!document.querySelector(".cta-fijo") && !["/auditoria-crm-gratis/", "/reservar-reunion/", "/gracias/"].includes(RUTA)) {
   const cta = document.createElement("a");
   cta.className = "cta-fijo";
-  cta.href = "/auditoria-crm-gratis/";
-  cta.textContent = "Auditoría gratis";
+  // Si la página tiene su propio formulario, lleva a él y se aparta al llegar
+  const propio = document.querySelector("#contacto [data-mail-form]");
+  cta.href = propio ? "#contacto" : "/auditoria-crm-gratis/";
+  cta.textContent = propio ? "Cuéntame tu caso" : "Auditoría gratis";
   document.body.appendChild(cta);
-  const mostrar = () => cta.classList.toggle("visible", window.scrollY > 620);
+  const enFormulario = () => {
+    if (!propio) return false;
+    const { top, bottom } = propio.getBoundingClientRect();
+    return top < window.innerHeight && bottom > 0;
+  };
+  const mostrar = () => {
+    const visible = window.scrollY > 620 && !enFormulario();
+    cta.classList.toggle("visible", visible);
+    cta.inert = !visible;
+  };
   window.addEventListener("scroll", mostrar, { passive: true });
   mostrar();
 }

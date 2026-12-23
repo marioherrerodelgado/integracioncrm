@@ -1110,3 +1110,23 @@ document.addEventListener("click", (event) => {
     medir("generador_probar", { sector: document.querySelector("input[data-sector]:checked")?.value || "" });
   }
 });
+
+/* Tablas que no caben a lo ancho: se pueden recorrer con el teclado y el lector de
+   pantalla dice de qué tratan. Solo mientras haya algo que desplazar. */
+const cajasDeTabla = document.querySelectorAll(".table-scroll, .articulo .tabla");
+if (cajasDeTabla.length && "ResizeObserver" in window) {
+  const titulos = [...document.querySelectorAll("main h2, main h3")];
+  const ajustar = (caja) => {
+    if (caja.scrollWidth <= caja.clientWidth + 1) {
+      ["tabindex", "role", "aria-label"].forEach((a) => caja.removeAttribute(a));
+      return;
+    }
+    const titulo = titulos.filter((t) => t.compareDocumentPosition(caja) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    const texto = titulo?.textContent.trim().replace(/\.$/, "");
+    caja.setAttribute("tabindex", "0");
+    caja.setAttribute("role", "region");
+    caja.setAttribute("aria-label", (EN ? "Table" : "Tabla") + (texto ? `: ${texto}` : ""));
+  };
+  const observador = new ResizeObserver((cambios) => cambios.forEach((c) => ajustar(c.target)));
+  cajasDeTabla.forEach((caja) => observador.observe(caja));
+}

@@ -94,7 +94,7 @@ def seccion_de(url):
 
 def navegacion_en(url):
     partes = [f'<a href="{u}"{ACTUAL if u == url else ""}>{t}</a>' for u, t in MENU_EN]
-    partes.append(f'<a class="idioma" href="{INVERSAS.get(url, "/")}" hreflang="es" lang="es" aria-label="Ver en español">ES</a>')
+    partes.append(f'<a class="idioma" href="{INVERSAS.get(url, "/")}" hreflang="es" lang="es" aria-label="ES: ver en español">ES</a>')
     partes.append('<a class="button button-small" href="/en/free-crm-audit/">Free CRM audit</a>')
     return '<nav id="main-nav" class="main-nav" aria-label="Main navigation">' + "".join(partes) + "</nav>"
 
@@ -111,7 +111,7 @@ def navegacion(url):
     for u, t in ENLACES:
         activo = url == u or (u == "/blog/" and url.startswith("/blog/"))
         partes.append(f'<a href="{u}"{ACTUAL if activo else ""}>{t}</a>')
-    partes.append(f'<a class="idioma" href="{PAREJAS.get(url, "/en/")}" hreflang="en" lang="en" aria-label="View in English">EN</a>')
+    partes.append(f'<a class="idioma" href="{PAREJAS.get(url, "/en/")}" hreflang="en" lang="en" aria-label="EN: view in English">EN</a>')
     partes.append('<a class="button button-small" href="/reservar-reunion/">Reservar reunión</a>')
     return '<nav id="main-nav" class="main-nav" aria-label="Navegación principal">' + "".join(partes) + "</nav>"
 

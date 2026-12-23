@@ -61,7 +61,7 @@ svg { display: block; }
 .brand-logo { --logo-h: 46px; display: block; width: auto; height: var(--logo-h); margin: 0 calc(var(--logo-h) * -.121) 0 calc(var(--logo-h) * -.18); }
 .site-footer .brand-logo { --logo-h: 40px; }
 @media (max-width: 520px) { .brand-logo { --logo-h: 40px; } }
-.main-nav { display: flex; align-items: center; gap: 15px; font-size: 14px; font-weight: 600; }
+.main-nav { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; }
 .main-nav > a:not(.button) { color: #3b4959; transition: color .2s ease; }
 .main-nav > a:not(.button):hover { color: var(--ink); }
 .menu-toggle { display: none; }
@@ -1301,3 +1301,7 @@ body:has(.cookie-banner) .subir, body:has(.main-nav.open) .subir { opacity: 0; p
 .grupo-integraciones > h2 { font-size: clamp(28px, 3.2vw, 38px); }
 .grupo-integraciones > p { max-width: 640px; margin: 12px 0 26px; color: var(--muted); font-size: 17px; }
 @media (max-width: 700px) { .grupo-integraciones { margin-top: 52px; } }
+
+/* Cambio de idioma en el menú */
+.main-nav .idioma { padding-inline: 6px; font-size: 13px; letter-spacing: .04em; opacity: .75; }
+.main-nav .idioma:hover, .main-nav .idioma:focus-visible { opacity: 1; }

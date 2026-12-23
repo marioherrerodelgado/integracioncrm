@@ -102,6 +102,9 @@ const formatDateValue = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+/* Idioma de la página: las de /en/ llevan <html lang="en">. */
+const EN = document.documentElement.lang === "en";
+
 /* Festivos nacionales: no se ofrecen en el calendario de reuniones. */
 const esFestivo = (fecha) => {
   const fijos = ["1-1", "6-1", "1-5", "15-8", "12-10", "1-11", "6-12", "8-12", "25-12"];
@@ -249,7 +252,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     data.set("pagina", paginaDeOrigen);
     Object.entries(origenVisita || { fuente: "directo" }).forEach(([k, v]) => { if (v) data.set(k, v); });
     const submitButton = form.querySelector("button[type='submit']");
-    if (status) status.textContent = "Enviando solicitud…";
+    if (status) status.textContent = EN ? "Sending your request…" : "Enviando solicitud…";
     if (submitButton) submitButton.disabled = true;
 
     // Copia para el panel interno (Supabase, vía /api/contacto). No se espera su
@@ -276,15 +279,15 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
       /* El resto va a /gracias/, que Cloudflare cuenta aunque no se acepten
          cookies. Se espera a que Analytics envíe el evento antes de salir,
          con un tope por si no llega a responder. */
-      if (status) status.textContent = "Solicitud recibida. ✓";
+      if (status) status.textContent = EN ? "Request received. ✓" : "Solicitud recibida. ✓";
       form.reset();
       let ido = false;
-      const irAGracias = () => { if (!ido) { ido = true; location.assign("/gracias/"); } };
+      const irAGracias = () => { if (!ido) { ido = true; location.assign(EN ? "/en/thank-you/" : "/gracias/"); } };
       medir("generate_lead", { ...lead, event_callback: irAGracias, event_timeout: 1500 });
       setTimeout(irAGracias, typeof window.gtag === "function" ? 1600 : 0);
       return;
     } catch {
-      if (status) status.textContent = "No se pudo enviar la solicitud. Revisa la conexión e inténtalo de nuevo.";
+      if (status) status.textContent = EN ? "We could not send your request. Check your connection and try again." : "No se pudo enviar la solicitud. Revisa la conexión e inténtalo de nuevo.";
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
@@ -359,14 +362,15 @@ const buildBanner = () => {
   const banner = document.createElement("section");
   banner.className = "cookie-banner";
   banner.setAttribute("role", "dialog");
-  banner.setAttribute("aria-label", "Consentimiento de cookies");
+  banner.setAttribute("aria-label", EN ? "Cookie consent" : "Consentimiento de cookies");
   const herramientas = CLARITY_ID ? "Google Analytics y Microsoft Clarity" : "Google Analytics";
-  banner.innerHTML = `<p>Usamos cookies de ${herramientas} para saber qué páginas se visitan y cómo se usan. `
-    + 'Solo se instalan si las aceptas y puedes cambiar de opinión cuando quieras. '
-    + '<a href="/cookies/">Más información sobre las cookies</a>.</p>'
+  const textos = EN
+    ? [`We use ${herramientas.replace(" y ", " and ")} cookies to see which pages are visited and how they are used. They are only set if you accept them, and you can change your mind at any time.`, "More about cookies (in Spanish)", "Reject", "Accept"]
+    : [`Usamos cookies de ${herramientas} para saber qué páginas se visitan y cómo se usan. Solo se instalan si las aceptas y puedes cambiar de opinión cuando quieras.`, "Más información sobre las cookies", "Rechazar", "Aceptar"];
+  banner.innerHTML = `<p>${textos[0]} <a href="/cookies/">${textos[1]}</a>.</p>`
     + '<div class="cookie-actions">'
-    + '<button type="button" class="button button-ghost" data-consent="rejected">Rechazar</button>'
-    + '<button type="button" class="button button-light" data-consent="granted">Aceptar</button>'
+    + `<button type="button" class="button button-ghost" data-consent="rejected">${textos[2]}</button>`
+    + `<button type="button" class="button button-light" data-consent="granted">${textos[3]}</button>`
     + '</div>';
   banner.querySelectorAll("[data-consent]").forEach((button) => {
     button.addEventListener("click", () => {

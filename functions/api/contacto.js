@@ -47,12 +47,41 @@ const saveToSupabase = async (data, env) => {
   return true;
 };
 
+// CRM nuevo (repo integracioncrm-app). Su dirección de entrada lleva una clave, así
+// que va en el secreto CRM_ENTRADA de Cloudflare y no en wrangler.jsonc, que es público.
+// Si está puesto, sustituye a Supabase.
+const enviarAlCrm = (env, data) =>
+  fetch(env.CRM_ENTRADA, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(15000)
+  });
+
+const saveToCrm = async (data, env) => {
+  const response = await enviarAlCrm(env, { ...data, consentimiento: "si" });
+  if (!response.ok) {
+    console.error("CRM", response.status, (await response.text().catch(() => "")).slice(0, 300));
+    throw new Error("CRM insert failed");
+  }
+  return true;
+};
+
 const PANEL = "https://panel.integracioncrm.com";
 
 // GET /api/contacto/estado: comprueba, sin guardar nada, que la web puede escribir
-// en Supabase (URL, clave y función correctas). Lo usan la vigilancia y el panel.
+// en el CRM o, si no está conectado, en Supabase. Lo usan la vigilancia y el panel.
 export async function onRequestEstado({ env }) {
   const headers = { "access-control-allow-origin": PANEL };
+  if (env.CRM_ENTRADA) {
+    // Un envío vacío debe rechazarse por falta de teléfono y correo (422): eso
+    // prueba que la clave vale y que la base de datos responde.
+    const estado = await enviarAlCrm(env, {}).then((r) => r.status, () => 0);
+    return new Response(JSON.stringify(estado === 422 ? { ok: true } : { ok: false, error: `El CRM responde ${estado || "nada"}` }), {
+      status: estado === 422 ? 200 : 503,
+      headers: { ...headers, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) {
     return new Response(JSON.stringify({ ok: false, error: "Falta la configuración de Supabase" }), {
       status: 503,
@@ -77,7 +106,7 @@ export async function onRequestEstado({ env }) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, context }) {
   const origin = request.headers.get("origin");
   if (origin) {
     try {
@@ -107,8 +136,6 @@ export async function onRequestPost({ request, env }) {
   if (!input.consentimiento) return json({ ok: false, error: "Falta el consentimiento" }, 400);
 
   const data = {
-    // Otra web que envía sus solicitudes a este panel. Vacío: integracioncrm.com
-    marca: clean(input.marca, 60),
     tipo: clean(input.tipo, 100),
     nombre: clean(input.nombre, 120),
     email: clean(input.email, 180),
@@ -133,7 +160,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const hasSupabase = Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);
-  if (!hasSupabase && !env.EMAIL) return json({ ok: false, error: "Destino pendiente de configurar" }, 503);
+  if (!env.CRM_ENTRADA && !hasSupabase && !env.EMAIL) return json({ ok: false, error: "Destino pendiente de configurar" }, 503);
 
   const rows = Object.entries(data)
     .filter(([, value]) => value)
@@ -141,7 +168,10 @@ export async function onRequestPost({ request, env }) {
     .join("");
 
   try {
-    const stored = await saveToSupabase(data, env);
+    const guardado = env.CRM_ENTRADA ? saveToCrm(data, env) : saveToSupabase(data, env);
+    // El navegador pasa a /gracias/ sin esperar: que el guardado termine igualmente
+    context?.waitUntil(guardado.catch(() => {}));
+    const stored = await guardado;
     let messageId;
     let notified = false;
 
@@ -151,9 +181,9 @@ export async function onRequestPost({ request, env }) {
           to: "info@integracioncrm.com",
           from: "formularios@integracioncrm.com",
           replyTo: data.email,
-          subject: `${data.marca ? `[${data.marca}] ` : ""}${data.tipo || "Nueva solicitud web"} — ${data.nombre}`,
+          subject: `${data.tipo || "Nueva solicitud web"} — ${data.nombre}`,
           text: Object.entries(data).filter(([, value]) => value).map(([key, value]) => `${key}: ${value}`).join("\n"),
-          html: `<h2>Nueva solicitud desde ${escapeHtml(data.marca || "integracioncrm.com")}</h2><table>${rows}</table>`
+          html: `<h2>Nueva solicitud desde integracioncrm.com</h2><table>${rows}</table>`
         });
         messageId = result.messageId;
         notified = true;

@@ -117,7 +117,13 @@ export async function onRequestPost({ request, env }) {
     plataforma: clean(input.plataforma, 80),
     fecha: clean(input.fecha, 30),
     hora: clean(input.hora, 20),
-    pagina: clean(input.pagina, 200) || null
+    pagina: clean(input.pagina, 200) || null,
+    // Origen de la visita (UTM o web de procedencia). Ver docs/UTM.md
+    fuente: clean(input.fuente, 60),
+    medio: clean(input.medio, 60),
+    campana: clean(input.campana, 60),
+    contenido: clean(input.contenido, 60),
+    entrada: clean(input.entrada, 60)
   };
 
   if (!data.nombre || !data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {

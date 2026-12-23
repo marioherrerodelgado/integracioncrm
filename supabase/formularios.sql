@@ -14,6 +14,9 @@ alter table public.contactos
   add column if not exists contenido text,
   add column if not exists entrada text;
 
+-- Web de la que llega, si no es integracioncrm.com (vacío = IntegraciónCRM)
+alter table public.contactos add column if not exists marca text;
+
 create or replace function public.registrar_contacto(datos jsonb)
 returns bigint
 language plpgsql
@@ -42,7 +45,7 @@ begin
 
   insert into public.contactos
     (tipo, nombre, email, telefono, empresa, crm, objetivo, plataforma, fecha, hora, pagina, origen,
-     fuente, medio, campana, contenido, entrada)
+     fuente, medio, campana, contenido, entrada, marca)
   values (
     nullif(left(trim(datos ->> 'tipo'), 100), ''),
     v_nombre,
@@ -60,7 +63,8 @@ begin
     nullif(left(trim(datos ->> 'medio'), 60), ''),
     nullif(left(trim(datos ->> 'campana'), 60), ''),
     nullif(left(trim(datos ->> 'contenido'), 60), ''),
-    nullif(left(trim(datos ->> 'entrada'), 60), '')
+    nullif(left(trim(datos ->> 'entrada'), 60), ''),
+    nullif(left(trim(datos ->> 'marca'), 60), '')
   )
   returning id into v_id;
   return v_id;

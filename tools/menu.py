@@ -59,6 +59,19 @@ MENU = [
 ]
 ENLACES = [("/casos/", "Casos"), ("/blog/", "Blog"), ("/sobre-nosotros/", "Sobre nosotros"), ("/auditoria-crm-gratis/", "Auditoría gratis")]
 
+# ── INGLÉS ────────────────────────────────────────────────────────────────
+# Solo se emparejan páginas que cuentan lo mismo: de aquí salen el enlace de
+# idioma y las etiquetas hreflang. Las demás enlazan a la portada en inglés.
+PAREJAS = {
+    "/": "/en/",
+    "/consultor-zoho-crm/": "/en/zoho-consultant-spain/",
+    "/integraciones/": "/en/zoho-integrations/",
+    "/servicios/zoho-verifactu/": "/en/verifactu-zoho/",
+    "/auditoria-crm-gratis/": "/en/free-crm-audit/",
+}
+INVERSAS = {en: es for es, en in PAREJAS.items()}
+MENU_EN = [("/en/zoho-consultant-spain/", "Zoho consultant"), ("/en/zoho-integrations/", "Integrations"), ("/en/verifactu-zoho/", "Verifactu")]
+
 # Páginas que no están en un desplegable pero pertenecen a una sección
 FORMACION = ("/consultoria-centros-formacion/", "/checklist-crm-centros-formacion/", "/servicios/crm-", "/servicios/gestion-formacion",
              "/servicios/captacion-alumnos", "/servicios/integracion-moodle", "/servicios/integracion-zoom")
@@ -72,7 +85,15 @@ def seccion_de(url):
         return "Servicios"
     return None
 
+def navegacion_en(url):
+    partes = [f'<a href="{u}"{ACTUAL if u == url else ""}>{t}</a>' for u, t in MENU_EN]
+    partes.append(f'<a class="idioma" href="{INVERSAS.get(url, "/")}" hreflang="es" lang="es" aria-label="Ver en español">ES</a>')
+    partes.append('<a class="button button-small" href="/en/free-crm-audit/">Free CRM audit</a>')
+    return '<nav id="main-nav" class="main-nav" aria-label="Main navigation">' + "".join(partes) + "</nav>"
+
 def navegacion(url):
+    if url.startswith("/en/"):
+        return navegacion_en(url)
     activa = seccion_de(url)
     partes = []
     for i, (titulo, enlaces, (url_todos, texto_todos)) in enumerate(MENU):
@@ -83,6 +104,7 @@ def navegacion(url):
     for u, t in ENLACES:
         activo = url == u or (u == "/blog/" and url.startswith("/blog/"))
         partes.append(f'<a href="{u}"{ACTUAL if activo else ""}>{t}</a>')
+    partes.append(f'<a class="idioma" href="{PAREJAS.get(url, "/en/")}" hreflang="en" lang="en" aria-label="View in English">EN</a>')
     partes.append('<a class="button button-small" href="/reservar-reunion/">Reservar reunión</a>')
     return '<nav id="main-nav" class="main-nav" aria-label="Navegación principal">' + "".join(partes) + "</nav>"
 
@@ -135,7 +157,32 @@ COLUMNAS = [
 LEGAL = [("/aviso-legal/", "Aviso legal"), ("/privacidad/", "Privacidad"), ("/cookies/", "Cookies")]
 LINKEDIN = "https://www.linkedin.com/in/marioherrerod/"
 
+def pie_en(url):
+    enlaces = "".join(f'<li><a href="{u}"{ACTUAL if u == url else ""}>{t}</a></li>' for u, t in MENU_EN + [("/en/free-crm-audit/", "Free CRM audit")])
+    return ('<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-marca">'
+            '<a class="brand" href="/en/"><img class="brand-logo" src="/brand/integracioncrm/logos/integracioncrm_logo_primary.svg" width="893" height="208" alt="IntegraciónCRM" loading="lazy" decoding="async"/></a>'
+            '<p class="footer-claim">We set up, connect and automate Zoho CRM for companies in Spain and Latin America.</p>'
+            '<p class="footer-contacto"><a href="tel:+34677806921">+34 677 80 69 21</a>'
+            '<a href="mailto:info@integracioncrm.com">info@integracioncrm.com</a>'
+            f'<a href="{LINKEDIN}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p>'
+            '<p class="footer-lugar">Madrid, Spain</p></div>'
+            f'<nav class="footer-col" aria-label="Services"><h2>Services</h2><ul>{enlaces}</ul></nav></div>'
+            '<div class="footer-barra"><p>© <span data-year></span> IntegraciónCRM · Mario Herrero Delgado</p>'
+            '<p><a href="/aviso-legal/" hreflang="es">Legal notice (ES)</a> · <a href="/privacidad/" hreflang="es">Privacy (ES)</a> · <a href="/cookies/" hreflang="es">Cookies (ES)</a></p></div></div></footer>')
+
+def alternativas(url, h):
+    """Etiquetas hreflang, solo en las páginas emparejadas."""
+    h = re.sub(r'\n?  <link rel="alternate" hreflang="[^>]*>', "", h)
+    es = url if url in PAREJAS else INVERSAS.get(url)
+    if not es:
+        return h
+    B = "https://integracioncrm.com"
+    e = "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{B}{u}"/>' for l, u in (("es", es), ("en", PAREJAS[es]), ("x-default", es)))
+    return re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m[1] + e, h, count=1)
+
 def pie(url):
+    if url.startswith("/en/"):
+        return pie_en(url)
     marca = ('<div class="footer-marca">'
              '<a class="brand" href="/"><img class="brand-logo" src="/brand/integracioncrm/logos/integracioncrm_logo_primary.svg" width="893" height="208" alt="IntegraciónCRM" loading="lazy" decoding="async"/></a>'
              '<p class="footer-claim">Implantamos, integramos y automatizamos Zoho CRM para que tu equipo deje de teclear lo mismo dos veces.</p>'
@@ -169,6 +216,7 @@ for carpeta, dirs, archivos in os.walk("."):
     h = open(ruta, encoding="utf-8").read()
     nuevo = re.sub(r'<nav id="main-nav" class="main-nav"[^>]*>.*?</nav>', lambda m: navegacion(url), h, count=1, flags=re.S)
     nuevo = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: pie(url), nuevo, count=1, flags=re.S)
+    nuevo = alternativas(url, nuevo)
     if nuevo != h:
         open(ruta, "w", encoding="utf-8").write(nuevo); cambiadas += 1
 print(f"  ✓ menú actualizado en {cambiadas} páginas")

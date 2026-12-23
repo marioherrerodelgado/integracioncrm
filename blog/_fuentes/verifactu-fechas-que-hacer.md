@@ -1,14 +1,14 @@
 ---
 titulo: Verifactu: las fechas que están en vigor y qué hacer antes
 titulo_seo: Verifactu se aplaza a 2028: fechas y qué hacer | IntegraciónCRM
-descripcion: Verifactu se aplaza al 6 de octubre de 2028 para empresas y autónomos, a falta de convalidación. Quién está obligado y qué preguntar a tu proveedor.
+descripcion: Verifactu se aplaza al 6 de octubre de 2028 para empresas y autónomos. Quién está obligado y qué preguntar a tu proveedor.
 resumen: Medio internet sigue dando las fechas de 2026 o las de 2027, que ya no son las que están en vigor. Aquí están las que dice el BOE, quién queda fuera y qué revisar con tu programa de facturación.
 categoria: Automatización
 fecha: 2026-09-19
-actualizado: 2026-12-16
+actualizado: 2026-12-23
 relacionados: /servicios/zoho-verifactu/, /servicios/zoho-books/, /sectores/crm-asesorias-gestorias/
 pregunta: ¿Cuándo entra en vigor Verifactu?
-respuesta: Según la Agencia Tributaria, hay que estar adaptado antes del 6 de octubre de 2028, tanto empresas como autónomos. Lo fija el Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026 y pendiente de convalidación a 16 de diciembre. Si no se convalidara, lo prudente es contar con que volverían las fechas de 2027.
+respuesta: Según la Agencia Tributaria, hay que estar adaptado antes del 6 de octubre de 2028, tanto empresas como autónomos. Lo fija el Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026 y convalidado en el Congreso el 22 de diciembre, según la prensa especializada.
 pregunta: ¿Verifactu obliga a enviar todas las facturas a Hacienda?
 respuesta: Solo en la modalidad Verifactu, que envía cada registro al emitir. Existe la alternativa de no enviarlos, pero entonces el programa debe firmar electrónicamente cada registro y llevar un registro de eventos completo.
 pregunta: ¿Quién está exento de Verifactu?
@@ -27,7 +27,7 @@ Si buscas Verifactu, la mitad de lo que vas a leer está desactualizado. El cale
 
 El calendario original empezaba el 1 de julio de 2025. El [Real Decreto 254/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6600) lo movió a enero y julio de 2026, y el [Real Decreto-ley 15/2025](https://www.boe.es/eli/es/rdl/2025/12/02/15), convalidado por el Congreso en diciembre, lo movió a 2027. Ahora el [Real Decreto-ley 43/2026](https://www.boe.es/buscar/act.php?id=BOE-A-2026-24701) lo lleva al **6 de octubre de 2028**, con un único plazo para todos. La Agencia Tributaria lo recoge en su [nota informativa](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html).
 
-> **Un matiz importante.** Un real decreto-ley está en vigor desde que se publica, pero el Congreso tiene que convalidarlo, y a 16 de diciembre de 2026 no nos consta que lo haya hecho. Si no saliera adelante, lo prudente es contar con que volverían las fechas anteriores: 1 de enero de 2027 para las empresas que pagan el Impuesto sobre Sociedades y 1 de julio de 2027 para el resto. Si ya tienes la adaptación en marcha, no la pares hasta que se confirme.
+> **Ya está convalidado.** La Diputación Permanente del Congreso lo aprobó el 22 de diciembre de 2026, [según la prensa especializada](https://acountaxmadrid.es/decreto-autonomos-convalidado-rdl-43-2026/). El acuerdo oficial todavía no lo hemos visto publicado.
 
 Hasta tu fecha puedes adaptarte voluntariamente y hacer pruebas, pero no estás obligado. Ese margen es bueno: da tiempo a elegir bien en lugar de contratar a la carrera lo primero que te ofrezcan por teléfono.
 

@@ -6,6 +6,14 @@
 
 create index if not exists contactos_creado_en_idx on public.contactos (creado_en desc);
 
+-- Origen de cada solicitud: UTM o web de procedencia (docs/UTM.md)
+alter table public.contactos
+  add column if not exists fuente text,
+  add column if not exists medio text,
+  add column if not exists campana text,
+  add column if not exists contenido text,
+  add column if not exists entrada text;
+
 create or replace function public.registrar_contacto(datos jsonb)
 returns bigint
 language plpgsql
@@ -33,7 +41,8 @@ begin
   end if;
 
   insert into public.contactos
-    (tipo, nombre, email, telefono, empresa, crm, objetivo, plataforma, fecha, hora, pagina, origen)
+    (tipo, nombre, email, telefono, empresa, crm, objetivo, plataforma, fecha, hora, pagina, origen,
+     fuente, medio, campana, contenido, entrada)
   values (
     nullif(left(trim(datos ->> 'tipo'), 100), ''),
     v_nombre,
@@ -46,7 +55,12 @@ begin
     nullif(left(trim(datos ->> 'fecha'), 30), ''),
     nullif(left(trim(datos ->> 'hora'), 20), ''),
     nullif(left(trim(datos ->> 'pagina'), 200), ''),
-    'Web'
+    'Web',
+    nullif(left(trim(datos ->> 'fuente'), 60), ''),
+    nullif(left(trim(datos ->> 'medio'), 60), ''),
+    nullif(left(trim(datos ->> 'campana'), 60), ''),
+    nullif(left(trim(datos ->> 'contenido'), 60), ''),
+    nullif(left(trim(datos ->> 'entrada'), 60), '')
   )
   returning id into v_id;
   return v_id;

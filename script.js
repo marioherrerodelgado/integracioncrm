@@ -102,6 +102,9 @@ const formatDateValue = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+/* Idioma de la página: las de /en/ llevan <html lang="en">. */
+const EN = document.documentElement.lang === "en";
+
 /* Festivos nacionales: no se ofrecen en el calendario de reuniones. */
 const esFestivo = (fecha) => {
   const fijos = ["1-1", "6-1", "1-5", "15-8", "12-10", "1-11", "6-12", "8-12", "25-12"];
@@ -124,6 +127,62 @@ const paginaDeOrigen = (() => {
   } catch { /* sin referente */ }
   return location.pathname;
 })();
+
+/* De dónde viene cada solicitud (LinkedIn, Google, una campaña con UTM…).
+   No se guarda nada en el equipo: el dato viaja en el enlace al pasar de una
+   página a otra (parámetro _o) y se borra de la barra de direcciones al llegar,
+   para que nadie comparta un enlace con el origen de otra persona. Solo sale de
+   la web si se envía un formulario. Convención de nombres en docs/UTM.md. */
+const origenVisita = (() => {
+  const corto = (v) => String(v || "").toLowerCase().replace(/[^\p{L}\p{N}._\-/ ]/gu, "").trim().slice(0, 60);
+  const CONOCIDOS = [
+    [/(^|\.)google\./, "google", "organico"], [/(^|\.)bing\.com$/, "bing", "organico"],
+    [/(^|\.)duckduckgo\.com$/, "duckduckgo", "organico"], [/(^|\.)ecosia\.org$/, "ecosia", "organico"],
+    [/(^|\.)linkedin\.|^lnkd\.in$/, "linkedin", "social"], [/(^|\.)instagram\.com$/, "instagram", "social"],
+    [/(^|\.)facebook\.com$/, "facebook", "social"], [/(^|\.)tiktok\.com$/, "tiktok", "social"],
+    [/(^|\.)youtube\.com$/, "youtube", "social"], [/(^|\.)(chatgpt|openai)\.com$/, "chatgpt", "ia"],
+    [/(^|\.)claude\.ai$/, "claude", "ia"], [/(^|\.)perplexity\.ai$/, "perplexity", "ia"],
+    [/^gemini\.google\.com$/, "gemini", "ia"]
+  ];
+  CONOCIDOS.unshift(CONOCIDOS.pop());
+  try {
+    const url = new URL(location.href);
+    const p = url.searchParams;
+    const heredado = p.get("_o");
+    if (heredado !== null) {
+      p.delete("_o");
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+    if (p.get("utm_source")) {
+      return { fuente: corto(p.get("utm_source")), medio: corto(p.get("utm_medium")), campana: corto(p.get("utm_campaign")), contenido: corto(p.get("utm_content")), entrada: corto(location.pathname) };
+    }
+    if (heredado) {
+      const [fuente, medio, campana, contenido, entrada] = heredado.split("~").map(corto);
+      if (fuente) return { fuente, medio, campana, contenido, entrada };
+    }
+    const host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    if (!host || host === location.hostname.replace(/^www\./, "")) return null;
+    const c = CONOCIDOS.find(([patron]) => patron.test(host));
+    return { fuente: c ? c[1] : corto(host), medio: c ? c[2] : "referencia", campana: "", contenido: "", entrada: corto(location.pathname) };
+  } catch { return null; }
+})();
+
+if (origenVisita) {
+  const marca = ["fuente", "medio", "campana", "contenido", "entrada"].map((k) => origenVisita[k] || "").join("~");
+  const llevarOrigen = (event) => {
+    const enlace = event.target.closest?.("a[href]");
+    const href = enlace?.getAttribute("href") || "";
+    if (!/^\/(?!\/)/.test(href) || /\.[a-z0-9]{2,5}([?#]|$)/i.test(href)) return;
+    const destino = new URL(href, location.origin);
+    destino.searchParams.set("_o", marca);
+    enlace.setAttribute("href", destino.pathname + destino.search + destino.hash);
+    // Se restaura enseguida: el enlace que se copia o se ve sigue siendo el limpio.
+    setTimeout(() => enlace.setAttribute("href", href), 0);
+  };
+  // En «window» y al final: así los demás avisos de clic leen el enlace original.
+  window.addEventListener("click", llevarOrigen);
+  window.addEventListener("auxclick", llevarOrigen);
+}
 
 if (calendarDays && meetingDateInput) {
   const dates = [];
@@ -191,8 +250,9 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     const data = new FormData(form);
     data.set("tipo", form.dataset.formType || "Consulta web");
     data.set("pagina", paginaDeOrigen);
+    Object.entries(origenVisita || { fuente: "directo" }).forEach(([k, v]) => { if (v) data.set(k, v); });
     const submitButton = form.querySelector("button[type='submit']");
-    if (status) status.textContent = "Enviando solicitud…";
+    if (status) status.textContent = EN ? "Sending your request…" : "Enviando solicitud…";
     if (submitButton) submitButton.disabled = true;
 
     // Copia para el panel interno (Supabase, vía /api/contacto). No se espera su
@@ -206,7 +266,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
         body: data
       });
       if (!response.ok) throw new Error("Automatic delivery unavailable");
-      const lead = { tipo_formulario: form.dataset.formType || "Consulta web", pagina: paginaDeOrigen };
+      const lead = { tipo_formulario: form.dataset.formType || "Consulta web", pagina: paginaDeOrigen, fuente: origenVisita?.fuente || "directo", campana: origenVisita?.campana || "" };
       // Formularios de descarga: al enviarse, se muestra el enlace al archivo
       const descarga = form.dataset.descarga && document.querySelector(form.dataset.descarga);
       if (descarga) {
@@ -219,15 +279,15 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
       /* El resto va a /gracias/, que Cloudflare cuenta aunque no se acepten
          cookies. Se espera a que Analytics envíe el evento antes de salir,
          con un tope por si no llega a responder. */
-      if (status) status.textContent = "Solicitud recibida. ✓";
+      if (status) status.textContent = EN ? "Request received. ✓" : "Solicitud recibida. ✓";
       form.reset();
       let ido = false;
-      const irAGracias = () => { if (!ido) { ido = true; location.assign("/gracias/"); } };
+      const irAGracias = () => { if (!ido) { ido = true; location.assign(EN ? "/en/thank-you/" : "/gracias/"); } };
       medir("generate_lead", { ...lead, event_callback: irAGracias, event_timeout: 1500 });
       setTimeout(irAGracias, typeof window.gtag === "function" ? 1600 : 0);
       return;
     } catch {
-      if (status) status.textContent = "No se pudo enviar la solicitud. Revisa la conexión e inténtalo de nuevo.";
+      if (status) status.textContent = EN ? "We could not send your request. Check your connection and try again." : "No se pudo enviar la solicitud. Revisa la conexión e inténtalo de nuevo.";
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
@@ -302,14 +362,15 @@ const buildBanner = () => {
   const banner = document.createElement("section");
   banner.className = "cookie-banner";
   banner.setAttribute("role", "dialog");
-  banner.setAttribute("aria-label", "Consentimiento de cookies");
+  banner.setAttribute("aria-label", EN ? "Cookie consent" : "Consentimiento de cookies");
   const herramientas = CLARITY_ID ? "Google Analytics y Microsoft Clarity" : "Google Analytics";
-  banner.innerHTML = `<p>Usamos cookies de ${herramientas} para saber qué páginas se visitan y cómo se usan. `
-    + 'Solo se instalan si las aceptas y puedes cambiar de opinión cuando quieras. '
-    + '<a href="/cookies/">Más información sobre las cookies</a>.</p>'
+  const textos = EN
+    ? [`We use ${herramientas.replace(" y ", " and ")} cookies to see which pages are visited and how they are used. They are only set if you accept them, and you can change your mind at any time.`, "More about cookies (in Spanish)", "Reject", "Accept"]
+    : [`Usamos cookies de ${herramientas} para saber qué páginas se visitan y cómo se usan. Solo se instalan si las aceptas y puedes cambiar de opinión cuando quieras.`, "Más información sobre las cookies", "Rechazar", "Aceptar"];
+  banner.innerHTML = `<p>${textos[0]} <a href="/cookies/">${textos[1]}</a>.</p>`
     + '<div class="cookie-actions">'
-    + '<button type="button" class="button button-ghost" data-consent="rejected">Rechazar</button>'
-    + '<button type="button" class="button button-light" data-consent="granted">Aceptar</button>'
+    + `<button type="button" class="button button-ghost" data-consent="rejected">${textos[2]}</button>`
+    + `<button type="button" class="button button-light" data-consent="granted">${textos[3]}</button>`
     + '</div>';
   banner.querySelectorAll("[data-consent]").forEach((button) => {
     button.addEventListener("click", () => {

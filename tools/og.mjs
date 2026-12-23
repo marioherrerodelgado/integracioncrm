@@ -30,7 +30,7 @@ function paginas(dir = ".") {
   return out;
 }
 
-const plantilla = (seccion, titulo) => `<!doctype html><html><head><meta charset="utf-8"><style>
+const plantilla = (seccion, titulo, en) => `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}html,body{margin:0}
 .lienzo{position:relative;width:1200px;height:630px;overflow:hidden;background:#081426;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:#fff;padding:64px 80px}
 .lienzo::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 88% 18%,rgba(45,230,166,.16),transparent 70%);}
@@ -46,7 +46,7 @@ h1{margin:0;font-size:${titulo.length > 70 ? 50 : titulo.length > 48 ? 58 : 68}p
 </style></head><body><div class="lienzo">
 <img class="logo" src="${logo}" alt=""><img class="icono" src="${icono}" alt="">
 <div class="texto"><p class="seccion">${esc(seccion)}</p><h1>${esc(titulo)}</h1></div>
-<div class="pie"><span><b>integracioncrm.com</b></span><span>Consultoría e integración CRM</span></div>
+<div class="pie"><span><b>integracioncrm.com</b></span><span>${en ? "Zoho CRM consulting and integration" : "Consultoría e integración CRM"}</span></div>
 <div class="barra"></div></div></body></html>`;
 
 const navegador = await chromium.launch();
@@ -72,7 +72,7 @@ for (const archivo of paginas().sort()) {
   const nombre = url.replace(/^\/|\/$/g, "").replace(/\//g, "-");
   const destino = `og/paginas/${nombre}.jpg`;
   if (TODAS || !existsSync(destino)) {
-    await pagina.setContent(plantilla(seccion, titulo), { waitUntil: "load" });
+    await pagina.setContent(plantilla(seccion, titulo, url.startsWith("/en/")), { waitUntil: "load" });
     await pagina.screenshot({ path: destino, type: "jpeg", quality: 86, clip: { x: 0, y: 0, width: 1200, height: 630 } });
     generadas++;
   }

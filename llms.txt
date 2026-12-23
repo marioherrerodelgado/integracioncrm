@@ -128,11 +128,15 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 ## English
 
-- [Zoho CRM consulting in Spain](https://integracioncrm.com/en/): Independent Zoho consultants based in Madrid. We set up Zoho CRM, connect it to the tools you already use and build custom portals. Free first review.
-- [Free CRM audit for companies in Spain](https://integracioncrm.com/en/free-crm-audit/): Tell us how you use your CRM today and what slows you down. We reply in English with what to fix first. Free, with no commitment.
+- [Zoho Consulting Services for US Companies](https://integracioncrm.com/en/): Independent Zoho consultants for companies in the US. We implement Zoho CRM, connect it to QuickBooks and other tools, and build custom portals. Free audit.
+- [Zoho CRM Case Studies](https://integracioncrm.com/en/case-studies/): Five real Zoho projects: an online training group, a multi-campus school, an electric mobility company, an energy services company and a sports camp organizer.
+- [Custom Client Portals on Zoho CRM](https://integracioncrm.com/en/custom-zoho-portals/): Client, agent and team portals built on top of your Zoho CRM, with your brand and one screen per role. Your data stays in Zoho. See a working demo.
+- [Free Zoho CRM Audit](https://integracioncrm.com/en/free-crm-audit/): Tell us how you use Zoho or any other CRM today and what slows you down. We reply with what to fix first and what you do not need. Free, with no commitment.
+- [Salesforce or HubSpot to Zoho CRM Migration](https://integracioncrm.com/en/migrate-to-zoho-crm/): Move from Salesforce, HubSpot or spreadsheets to Zoho CRM without losing history: what transfers, what has to be rebuilt, and how we test before the switch.
 - [Verifactu and Zoho for companies in Spain](https://integracioncrm.com/en/verifactu-zoho/): Verifactu in plain English: who must comply, the 6 October 2028 deadline, and how Zoho Books and Zoho Invoice send invoices to the Spanish tax agency.
-- [Zoho consultant in Spain: setup and rescue](https://integracioncrm.com/en/zoho-consultant-spain/): Independent Zoho consultant in Spain for Zoho CRM and Zoho One: setup, data migration, automation, training and support. We do not resell licences.
-- [Zoho CRM integrations for Spain](https://integracioncrm.com/en/zoho-integrations/): Connect Zoho CRM to the tools used in Spain: phone systems, WhatsApp, Sage, a3, Holded, Business Central, WooCommerce, Moodle and Power BI.
+- [Zoho Consultant for US Companies](https://integracioncrm.com/en/zoho-consultant/): Independent Zoho consultant for US companies: Zoho CRM and Zoho One implementation, rescue, automation with Deluge, integrations and training. Free first audit.
+- [Zoho CRM Integration Services](https://integracioncrm.com/en/zoho-integrations/): We connect Zoho CRM to QuickBooks, Shopify, Stripe, Microsoft 365, Google Workspace, phone systems and ERPs. Ready-made connectors, Make, n8n or custom code.
+- [Zoho CRM and QuickBooks Integration](https://integracioncrm.com/en/zoho-quickbooks-integration/): What the native Zoho CRM and QuickBooks integration syncs, in which direction, and its limits. And what to do when your sales process needs more than that.
 
 ## Blog
 

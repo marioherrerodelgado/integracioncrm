@@ -79,10 +79,11 @@ La copia no se espera: si Supabase falla, el aviso por correo de Formspree llega
 Cloudflare Web Analytics muestrea (apunta 1 de cada 10 páginas vistas) y contaba también
 las pruebas en `localhost`, así que con poco tráfico no servía. `script.js` envía cada página
 vista a `POST /api/visita` ([`functions/api/visita.js`](functions/api/visita.js)), que filtra
-robots y la guarda con la función `registrar_visita` ([`supabase/visitas.sql`](supabase/visitas.sql)).
-Sin cookies ni identificadores: página, dominio de procedencia, país, tipo de dispositivo y si
-es el inicio de una visita. Solo cuenta en `integracioncrm.com`; `?no-contar` en cualquier
-página excluye ese navegador. El panel lo lee con `resumen_visitas`.
+robots y la pasa al CRM (la dirección sale del secreto `CRM_ENTRADA`), que la suma por día.
+Sin cookies ni identificadores: página, dominio de procedencia, campaña (`utm_…`), país, tipo de
+dispositivo y si es el inicio de una visita. Solo cuenta en `integracioncrm.com`; `?no-contar` en cualquier
+página excluye ese navegador. Se ve en el CRM:
+Performance global → Visitas a las webs.
 
 ## Despliegue
 

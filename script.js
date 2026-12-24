@@ -1,6 +1,6 @@
 /* Contador de visitas propio, sin cookies ni identificadores: guarda la página,
-   el dominio de procedencia y si es el inicio de una visita. Lo lee la sección Web
-   del panel interno. Solo cuenta en el dominio real (no en pruebas locales) y se
+   el dominio de procedencia, la campaña del enlace (utm) y si es el inicio de una
+   visita. Se ve en el CRM, en Performance global → Visitas a las webs. Solo cuenta en el dominio real (no en pruebas locales) y se
    puede desactivar en un navegador abriendo cualquier página con ?no-contar. */
 (() => {
   try {
@@ -11,7 +11,10 @@
   let origen = "";
   try { origen = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* referencia rara */ }
   const interna = origen === location.hostname;
-  const datos = JSON.stringify({ pagina: location.pathname, referente: interna ? "" : origen, nueva: !interna });
+  // Recargar o volver atrás no empieza otra visita.
+  const llega = !interna && (performance.getEntriesByType?.("navigation")[0]?.type || "navigate") === "navigate";
+  const q = new URLSearchParams(location.search), utm = (k) => (q.get(`utm_${k}`) || "").slice(0, 120);
+  const datos = JSON.stringify({ pagina: location.pathname, referente: interna ? "" : origen, nueva: llega, fuente: utm("source"), medio: utm("medium"), campana: utm("campaign") });
   const enviado = navigator.sendBeacon?.("/api/visita", new Blob([datos], { type: "application/json" }));
   if (!enviado) fetch("/api/visita", { method: "POST", body: datos, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => {});
 })();

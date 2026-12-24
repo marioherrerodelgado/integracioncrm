@@ -1,6 +1,6 @@
 // POST /api/visita: una página vista del contador propio (ver script.js).
-// Responde al momento y guarda en segundo plano con la función registrar_visita
-// de Supabase (supabase/visitas.sql), usando la clave publishable. Sin secretos.
+// Responde al momento y la pasa en segundo plano al CRM, que la suma por día. La
+// dirección del CRM sale del secreto CRM_ENTRADA; sin él, no se cuenta nada.
 
 const ROBOTS = /bot|crawl|spider|slurp|headless|lighthouse|preview|inspection|monitor|curl|wget|python|axios|node-fetch|go-http/i;
 
@@ -32,23 +32,29 @@ export async function onRequestVisita({ request, env, context }) {
   const pagina = String(input.pagina || "").slice(0, 200);
   if (!pagina.startsWith("/")) return vacio();
 
+  const corto = (v) => String(v || "").slice(0, 120);
   const datos = {
     pagina,
-    referente: String(input.referente || "").replace(/[^a-z0-9.-]/gi, "").slice(0, 120),
-    nueva: Boolean(input.nueva),
-    pais: request.cf?.country || "",
-    dispositivo: /ipad|tablet/i.test(ua) ? "tablet" : /mobi|android|iphone/i.test(ua) ? "móvil" : "escritorio"
+    referente: corto(input.referente).replace(/[^a-z0-9.-]/gi, ""),
+    nueva: input.nueva === true,
+    fuente: corto(input.fuente),
+    medio: corto(input.medio),
+    campana: corto(input.campana),
+    pais: request.cf?.country || ""
   };
 
-  if (env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY) {
+  if (env.CRM_ENTRADA) {
     context.waitUntil(
-      fetch(`${env.SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc/registrar_visita`, {
+      fetch(new URL("/api/visita", env.CRM_ENTRADA), {
         method: "POST",
-        headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "content-type": "application/json" },
-        body: JSON.stringify({ datos })
+        // El CRM sabe de qué web es por Origin y el tipo de dispositivo por el
+        // navegador. La IP no se le pasa.
+        headers: { "content-type": "text/plain", origin: "https://integracioncrm.com", "user-agent": ua },
+        body: JSON.stringify(datos),
+        signal: AbortSignal.timeout(10000)
       })
-        .then((r) => { if (!r.ok) console.error("registrar_visita", r.status); })
-        .catch((e) => console.error("registrar_visita", e?.message))
+        .then((r) => { if (!r.ok) console.error("visita", r.status); })
+        .catch((e) => console.error("visita", e?.name))
     );
   }
   return vacio();

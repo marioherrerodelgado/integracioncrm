@@ -44,6 +44,7 @@ MENU = [
         ("/integraciones/zoho-woocommerce/", "WooCommerce"),
         ("/integraciones/zoho-make-n8n/", "Make y n8n"),
         ("/integraciones/migrar-hubspot-a-zoho/", "Migrar de HubSpot a Zoho"),
+        ("/integraciones/migrar-salesforce-a-zoho/", "Migrar de Salesforce a Zoho"),
     ], ("/integraciones/", "Ver todas las integraciones →")),
     ("Sectores", [
         ("/consultoria-centros-formacion/", "Centros de formación"),
@@ -71,13 +72,16 @@ PAREJAS = {
     "/integraciones/": "/en/zoho-integrations/",
     "/servicios/zoho-verifactu/": "/en/verifactu-zoho/",
     "/auditoria-crm-gratis/": "/en/free-crm-audit/",
+    "/integraciones/migrar-hubspot-a-zoho/": "/en/hubspot-to-zoho-migration/",
+    "/servicios/recuperar-zoho-crm/": "/en/fix-zoho-crm/",
 }
 INVERSAS = {en: es for es, en in PAREJAS.items()}
 # Público: Estados Unidos, y también Reino Unido e Irlanda. Verifactu se queda publicada
 # para quien factura en España, pero fuera del menú y del pie en inglés.
 MENU_EN = [("/en/zoho-consultant/", "Zoho consultant"), ("/en/zoho-integrations/", "Integrations"), ("/en/migrate-to-zoho-crm/", "Migration"),
            ("/en/custom-zoho-portals/", "Custom portals"), ("/en/case-studies/", "Case studies")]
-PIE_EN = MENU_EN + [("/en/zoho-quickbooks-integration/", "Zoho and QuickBooks"), ("/en/free-crm-audit/", "Free CRM audit")]
+PIE_EN = MENU_EN + [("/en/zoho-quickbooks-integration/", "Zoho and QuickBooks"), ("/en/hubspot-to-zoho-migration/", "HubSpot to Zoho"),
+                    ("/en/fix-zoho-crm/", "Fix your Zoho CRM"), ("/en/zoho-crm-implementation-cost/", "Implementation cost"), ("/en/free-crm-audit/", "Free CRM audit")]
 
 # Páginas que no están en un desplegable pero pertenecen a una sección
 FORMACION = ("/consultoria-centros-formacion/", "/checklist-crm-centros-formacion/", "/servicios/crm-", "/servicios/gestion-formacion",

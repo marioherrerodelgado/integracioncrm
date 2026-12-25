@@ -80,4 +80,4 @@ No todo es precio, y sería deshonesto pintarlo así:
 
 **Resumen:** si vives del marketing de contenidos y tienes presupuesto, HubSpot es excelente. Si necesitas que el CRM refleje tu manera de trabajar y que la factura no se dispare al crecer, Zoho sale mejor.
 
-Y si ya estás en HubSpot y te has quedado atrapado en el salto de plan, se puede migrar: lo contamos en [migrar de HubSpot a Zoho](/integraciones/migrar-hubspot-a-zoho/).
+Y si ya estás en HubSpot y te has quedado atrapado en el salto de plan, se puede migrar: lo contamos en [migrar de HubSpot a Zoho](/integraciones/migrar-hubspot-a-zoho/). Si todavía no tienes claro que sea Zoho, compara antes las [alternativas a HubSpot](/blog/alternativas-a-hubspot/).

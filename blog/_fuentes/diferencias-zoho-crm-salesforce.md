@@ -77,6 +77,8 @@ En esos escenarios, la diferencia de licencia pesa poco frente al coste de no te
 4. **Preguntad quién hará los cambios pequeños** y cuánto cuesta cada uno.
 5. **Probad los dos** con vuestros propios datos: ambos tienen prueba gratuita.
 
+Si ya estáis en Salesforce y os planteáis salir, os contamos cómo es [migrar de Salesforce a Zoho](/integraciones/migrar-salesforce-a-zoho/).
+
 Si al hacer esa cuenta os sale que necesitáis Salesforce, necesitáis Salesforce. Lo que no tiene sentido es pagarlo porque suena a serio y acabar usando el 10 % de lo que ofrece.
 
 Los precios y las condiciones cambian, y la gama de Salesforce acaba de cambiar entera. Antes de decidir, comprobadlos en sus páginas oficiales.

@@ -20,6 +20,7 @@ MENU = [
         ("/servicios/portal-de-clientes/", "Portal de clientes"),
         ("/servicios/implementacion-zoho-crm/", "Implementación de Zoho CRM"),
         ("/consultor-zoho-crm/", "Consultor de Zoho"),
+        ("/servicios/auditoria-zoho/", "Auditoría y mejora de Zoho"),
         ("/servicios/zoho/", "Aplicaciones Zoho"),
         ("/servicios/zoho-one/", "Zoho One"),
         ("/servicios/zoho-verifactu/", "Verifactu con Zoho"),
@@ -135,6 +136,7 @@ COLUMNAS = [
         ("/servicios/", "Todos los servicios"),
     ]),
     ("Zoho", [
+        ("/servicios/auditoria-zoho/", "Auditoría de Zoho"),
         ("/servicios/zoho/", "Aplicaciones Zoho"),
         ("/servicios/zoho-one/", "Zoho One"),
         ("/servicios/precios-zoho/", "Precios de Zoho"),

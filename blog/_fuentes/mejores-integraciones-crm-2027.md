@@ -40,7 +40,7 @@ Aviso por delante: trabajamos sobre todo con Zoho, y por eso muchos enlaces llev
 
 **3. WhatsApp.** Un número de empresa, conversaciones en la ficha y plantillas aprobadas. Desde octubre de 2026 Meta también cobra mensajes que antes eran gratis; lo contamos en [mejores CRM para WhatsApp](/blog/mejores-crm-para-whatsapp/).
 
-**4. Telefonía.** La ficha se abre al sonar y la llamada queda registrada. Mira [cómo conectar una centralita](/integraciones/centralita-zoho-crm/). Si grabas, hay que informar antes.
+**4. Telefonía.** La ficha se abre al sonar y la llamada queda registrada. Mira [cómo conectar una centralita](/integraciones/centralita-zoho-crm/) o, si usas Ringover, [cómo se integra con Zoho CRM](/integraciones/zoho-ringover/). Si grabas, hay que informar antes.
 
 ## Las cuatro que mueven el dinero
 

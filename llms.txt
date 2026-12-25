@@ -46,6 +46,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 ## Servicios
 
+- [Auditoría de Zoho CRM para empresas](https://integracioncrm.com/servicios/auditoria-zoho/): Auditamos el Zoho de vuestra empresa: uso, datos, automatizaciones, permisos, integraciones y licencias. Informe con prioridades y mejoras, y las hacemos.
 - [Implementación de Zoho CRM por fases](https://integracioncrm.com/servicios/implementacion-zoho-crm/): Implementación y optimización de Zoho CRM por fases: módulos, pipelines, roles, automatizaciones Deluge, Zoho One y migración de datos.
 - [Aplicaciones de Zoho que implantamos](https://integracioncrm.com/servicios/zoho/): Qué aplicaciones de Zoho implantamos y para qué sirve cada una: CRM, Books, Desk, Analytics, Campaigns, Sign, Creator, People y Zoho One.
 - [Zoho One: precios, qué incluye y ejemplos](https://integracioncrm.com/servicios/zoho-one/): Zoho One en euros: 37 € por empleado o 90 € por usuario flexible. Qué incluye, comparativa con apps sueltas y coste para 5, 15 y 50 usuarios.

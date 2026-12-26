@@ -16,6 +16,9 @@
 /script.js
   Cache-Control: public, max-age=300, must-revalidate
 
+/tema-horario.*
+  Cache-Control: public, max-age=300, must-revalidate
+
 /brand/*
   Cache-Control: public, max-age=604800
 

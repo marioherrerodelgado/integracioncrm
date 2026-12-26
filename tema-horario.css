@@ -1,0 +1,76 @@
+/* Portada de día (Aurora) y de noche (Noche). La hora la decide tema-horario.js.
+   Todo son degradados de CSS: ni imágenes ni animaciones. */
+
+/* ---------- Aurora: aspecto por defecto ---------- */
+.hero {
+  background:
+    radial-gradient(46% 62% at 88% 6%, rgba(96,190,255,.50), transparent 72%),
+    radial-gradient(44% 58% at 58% -6%, rgba(108,240,190,.72), transparent 72%),
+    radial-gradient(40% 52% at 100% 62%, rgba(212,246,120,.55), transparent 72%),
+    radial-gradient(50% 55% at 0% 0%, rgba(190,245,222,.80), transparent 75%),
+    linear-gradient(180deg, #eafaf2 0%, #f5f7f4 100%);
+}
+/* Funde la parte baja con el fondo claro de la sección siguiente */
+.hero::before { inset: auto 0 0; height: 240px; background: linear-gradient(180deg, rgba(245,247,244,0), #f5f7f4); }
+.hero-glow { display: none; }
+.hero h1 em { color: #08734a; }
+.hero-lead { color: #3f4f61; }
+.hero-trust { color: #45545f; }
+
+/* ---------- Noche ---------- */
+[data-momento="noche"] .hero {
+  color: white;
+  background:
+    radial-gradient(48% 60% at 86% 4%, rgba(70,110,255,.38), transparent 72%),
+    radial-gradient(46% 52% at 52% -8%, rgba(45,230,166,.34), transparent 72%),
+    radial-gradient(60% 34% at 72% 108%, rgba(45,230,166,.34), transparent 74%),
+    radial-gradient(46% 40% at 8% 106%, rgba(113,123,255,.34), transparent 74%),
+    #07111f;
+}
+[data-momento="noche"] .hero::before { display: none; }
+[data-momento="noche"] .hero .eyebrow { color: #a9bccd; }
+[data-momento="noche"] .hero h1 em { color: var(--mint); }
+[data-momento="noche"] .hero-lead { color: #c0cddb; }
+[data-momento="noche"] .hero-trust { color: #b3c2d1; }
+[data-momento="noche"] .hero-trust i { color: var(--mint); background: rgba(134,247,192,.16); }
+[data-momento="noche"] .hero .text-link span { color: var(--mint); }
+[data-momento="noche"] .hero .button { color: var(--ink); background: var(--mint); border-color: var(--mint); box-shadow: 0 12px 34px rgba(45,230,166,.24); }
+[data-momento="noche"] .hero-visual { background: linear-gradient(145deg, rgba(24,43,66,.88), rgba(13,27,45,.92)); border-color: rgba(255,255,255,.16); box-shadow: 0 30px 80px rgba(0,0,0,.42); }
+[data-momento="noche"] .cookie-banner { border: 1px solid rgba(255,255,255,.18); }
+
+/* En pantallas estrechas y altas, los porcentajes estiran las manchas en franjas verticales */
+@media (max-width: 980px) {
+  .hero {
+    background:
+      radial-gradient(330px 300px at 104% 60px, rgba(96,190,255,.50), transparent 74%),
+      radial-gradient(360px 300px at 50% -40px, rgba(108,240,190,.72), transparent 74%),
+      radial-gradient(300px 360px at 108% 56%, rgba(212,246,120,.50), transparent 74%),
+      linear-gradient(180deg, #e4f9ef 0, #f5f7f4 620px);
+  }
+  [data-momento="noche"] .hero {
+    background:
+      radial-gradient(360px 340px at 104% 60px, rgba(70,110,255,.42), transparent 74%),
+      radial-gradient(380px 280px at 46% -50px, rgba(45,230,166,.38), transparent 74%),
+      radial-gradient(420px 260px at 80% 102%, rgba(45,230,166,.30), transparent 74%),
+      #07111f;
+  }
+}
+
+/* Cabecera: oscura también al bajar, para que no salte de blanca a oscura */
+[data-momento="noche"] .site-header.scrolled { background: rgba(7,17,31,.86); border-color: rgba(255,255,255,.10); }
+[data-momento="noche"] .site-header .brand-logo { content: url("/brand/integracioncrm/logos/integracioncrm_logo_dark.svg"); }
+/* Solo con el menú en línea; en móvil se despliega sobre un panel blanco */
+@media (min-width: 1200px) {
+  [data-momento="noche"] .main-nav > a:not(.button),
+  [data-momento="noche"] .sub-toggle { color: #d3deea; }
+  [data-momento="noche"] .main-nav > a:not(.button):hover,
+  [data-momento="noche"] .sub-toggle:is(:hover, [aria-expanded="true"]) { color: white; background: rgba(255,255,255,.10); }
+  [data-momento="noche"] .main-nav > .button { color: var(--ink); background: white; border-color: white; }
+}
+
+/* ---------- Botón de prueba (no se crea en integracioncrm.com) ---------- */
+.prueba-momento { position: fixed; z-index: 70; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; background: white; border: 1px solid #c4cfc9; border-radius: 14px; box-shadow: 0 12px 34px rgba(7,17,31,.24); }
+.prueba-momento button { min-height: 40px; padding: 0 13px; color: #07111f; background: none; border: 0; border-radius: 10px; font: 700 13px/1 var(--body); cursor: pointer; }
+.prueba-momento button[aria-pressed="true"] { color: white; background: #07111f; }
+body:has(.main-nav.open) .prueba-momento { visibility: hidden; }
+@media (max-width: 620px) { .prueba-momento { left: 14px; transform: none; } body:has(.cookie-banner) .prueba-momento { bottom: auto; top: 78px; } }

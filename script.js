@@ -484,14 +484,18 @@ if (bloquesScroll.length && "IntersectionObserver" in window && !quietoMov.match
 
   const enPantalla = new Set();
   let pendienteMov = false;
+  // En móvil el bloque termina de aparecer nada más asomar y sin desfase: se lee
+  // de arriba abajo y no puede quedarse a medias mientras se está leyendo.
+  const estrecha = window.matchMedia("(max-width: 900px)");
   const pintarMov = () => {
     pendienteMov = false;
     const alto = window.innerHeight;
+    const recorrido = estrecha.matches ? .14 : .55;
     enPantalla.forEach((el) => {
       const caja = el.getBoundingClientRect();
       // 0 cuando el bloque asoma por abajo, 1 cuando ha subido media pantalla
-      const bruto = (alto - caja.top) / (alto * 0.55);
-      const avance = Math.min(1, Math.max(0, bruto - desfase.get(el)));
+      const bruto = (alto - caja.top) / (alto * recorrido);
+      const avance = Math.min(1, Math.max(0, bruto - (estrecha.matches ? 0 : desfase.get(el))));
       el.style.setProperty("--avance", avance.toFixed(3));
     });
   };
@@ -1086,6 +1090,29 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
     requestAnimationFrame(verSubir);
   }, { passive: true });
   verSubir();
+}
+
+/* En móvil los botones flotantes tapaban lo que se estaba leyendo. Al bajar se
+   apartan y al subir un poco vuelven. Tampoco salen encima de un formulario ni
+   del pie, que ya tienen sus propios botones de contacto. */
+{
+  const movil = window.matchMedia("(max-width: 600px)");
+  const estorban = document.querySelectorAll("form, .site-footer");
+  let ultimoY = window.scrollY;
+  let bajando = false;
+  const apartar = () => {
+    const y = Math.max(0, window.scrollY);
+    // Margen de 8px: el rebote de iOS y el temblor del dedo no cuentan
+    if (Math.abs(y - ultimoY) > 8) { bajando = y > ultimoY; ultimoY = y; }
+    const encima = [...estorban].some((el) => {
+      const { top, bottom, height } = el.getBoundingClientRect();
+      return height > 0 && top < window.innerHeight && bottom > window.innerHeight - 90;
+    });
+    document.body.classList.toggle("flotantes-fuera", movil.matches && ((bajando && y > 80) || encima));
+  };
+  window.addEventListener("scroll", apartar, { passive: true });
+  window.addEventListener("resize", apartar);
+  apartar();
 }
 
 /* Clics que indican intención de contacto. Delegado en el documento para cubrir

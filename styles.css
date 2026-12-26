@@ -1315,3 +1315,26 @@ body:has(.cookie-banner) .subir, body:has(.main-nav.open) .subir { opacity: 0; p
 /* Cambio de idioma en el menú */
 .main-nav .idioma { padding-inline: 6px; font-size: 13px; letter-spacing: .04em; opacity: .9; }
 .main-nav .idioma:hover, .main-nav .idioma:focus-visible { opacity: 1; }
+
+/* ---------- Móvil: nada se monta encima de nada ---------- */
+/* El desplazamiento de entrada no reserva sitio: en columnas estrechas la última
+   fila caía sobre el bloque siguiente. En móvil solo se funde, sin moverse. */
+@media (max-width: 900px) { .con-scroll, .aparece { transform: none; } }
+.logo-cloud + .flow-scroll { margin-top: 52px; }
+/* Los flotantes se apartan al bajar (la clase la pone script.js) */
+@media (max-width: 600px) {
+  .flotantes-fuera :is(.whatsapp, .cta-fijo, .subir) { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+}
+@media (max-width: 720px) {
+  /* Con position static, el punto animado se iba a la esquina de la tarjeta */
+  .flow-line-one { position: relative; }
+  /* El formulario de la portada va detrás de su título, no delante */
+  .hero ~ .audit-section .form-layout .lead-form { order: 0; }
+}
+/* Zonas de toque cómodas para el dedo */
+@media (max-width: 1199px), (pointer: coarse) {
+  .hero-actions .text-link, .section .text-link { min-height: 44px; }
+  .monta-probar { min-height: 44px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a, .footer-barra a { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 0; line-height: 1.35; }
+}

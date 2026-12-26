@@ -1367,3 +1367,5 @@ body.con-demo > .whatsapp, body.con-demo > .subir { display: none; }
 /* Retoques de móvil: nada que se toque por debajo de 44 px ni letra de 9 px */
 @media (max-width: 900px) { .compartir a, .compartir button { display: inline-flex; align-items: center; min-height: 44px; } }
 .date-option small, .date-option em { font-size: 11px; }
+/* El formulario de la demo se ve entero desde el principio, sin fundido al bajar */
+[data-demo-puerta] :is(.form-intro, .lead-form) { opacity: 1; transform: none; animation: none; }

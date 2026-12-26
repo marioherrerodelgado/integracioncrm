@@ -279,12 +279,6 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
         descarga.querySelector("a")?.focus();
         return;
       }
-      // La demo: el CRM se abre en la misma página
-      if (form.hasAttribute("data-abre-demo")) {
-        medir("generate_lead", lead);
-        document.dispatchEvent(new Event("demo:entrar"));
-        return;
-      }
       /* El resto va a /gracias/, que Cloudflare cuenta aunque no se acepten
          cookies. Se espera a que Analytics envíe el evento antes de salir,
          con un tope por si no llega a responder. */
@@ -1121,11 +1115,10 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
   apartar();
 }
 
-/* /demo/: tras dejar los datos se abre nuestro CRM en modo prueba, dentro de la
-   página. La puerta es para saber quién lo prueba, no una protección: allí los
-   datos son inventados. En el móvil ocupa toda la pantalla (un marco pequeño
-   que se desplaza dentro de otro no hay quien lo use). Mientras no se cierre la
-   pestaña no se vuelven a pedir los datos. */
+/* /demo/: abre nuestro CRM en modo prueba dentro de la página. Quién entra lo
+   decide el propio CRM (correo y código): aquí no se pide ni se guarda ningún
+   dato. En el móvil ocupa toda la pantalla (un marco pequeño que se desplaza
+   dentro de otro no hay quien lo use). */
 {
   const dentro = document.querySelector("[data-demo]");
   if (dentro) {
@@ -1135,7 +1128,6 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
     const ampliar = dentro.querySelector("[data-demo-ampliar]");
     const abrir = dentro.querySelector("[data-demo-abrir]");
     const movil = window.matchMedia("(max-width: 900px)");
-    const recordar = { leer() { try { return sessionStorage.getItem("icrm-demo"); } catch { return null; } }, poner() { try { sessionStorage.setItem("icrm-demo", "1"); } catch { /* modo privado */ } } };
     // A pantalla completa, lo de detrás ni se desplaza ni recibe el foco
     const fuera = document.querySelectorAll(".skip-link, .site-header, .site-footer, .demo-portada");
     const completa = (si) => {
@@ -1148,15 +1140,25 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
     const poner = () => {
       if (!marco.firstChild) {
         const f = document.createElement("iframe");
-        f.src = dentro.dataset.demo;
+        f.src = `${dentro.dataset.demo}?${new URLSearchParams(origenVisita || { fuente: "directo" })}`;
         f.title = "CRM en modo prueba, con datos inventados";
         marco.append(f);
       }
       dentro.classList.add("abierta");
       if (movil.matches) completa(true);
     };
-    const entrar = () => { puerta.hidden = true; dentro.hidden = false; document.body.classList.add("con-demo"); };
-    document.addEventListener("demo:entrar", () => { recordar.poner(); entrar(); poner(); ventana.scrollIntoView({ block: "start" }); ampliar.focus({ preventScroll: true }); });
+    document.querySelector("[data-demo-entrar]").addEventListener("click", () => {
+      puerta.hidden = true;
+      dentro.hidden = false;
+      document.body.classList.add("con-demo");
+      poner();
+      ventana.scrollIntoView({ block: "start" });
+      ampliar.focus({ preventScroll: true });
+    });
+    // El CRM solo avisa de que alguien ha entrado, sin decir quién
+    window.addEventListener("message", (e) => {
+      if (e.origin === new URL(dentro.dataset.demo).origin && e.data === "demo:dentro") medir("generate_lead", { tipo_formulario: "Acceso a la demo del CRM", pagina: paginaDeOrigen, fuente: origenVisita?.fuente || "directo", campana: origenVisita?.campana || "" });
+    });
     abrir.addEventListener("click", () => { poner(); ampliar.focus({ preventScroll: true }); });
     ampliar.addEventListener("click", () => {
       const si = !dentro.classList.contains("completa");
@@ -1165,7 +1167,6 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
       if (!si && movil.matches) { dentro.classList.remove("abierta"); abrir.focus(); }
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dentro.classList.contains("completa")) ampliar.click(); });
-    if (recordar.leer()) { entrar(); if (!movil.matches) poner(); }
   }
 }
 

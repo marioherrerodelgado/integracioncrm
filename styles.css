@@ -1369,3 +1369,7 @@ body.con-demo > .whatsapp, body.con-demo > .subir { display: none; }
 .date-option small, .date-option em { font-size: 11px; }
 /* El formulario de la demo se ve entero desde el principio, sin fundido al bajar */
 [data-demo-puerta] :is(.form-intro, .lead-form) { opacity: 1; transform: none; animation: none; }
+.demo-acceso h2 { margin: 0 0 18px; font-size: clamp(26px, 3vw, 34px); }
+.demo-acceso ol { margin: 0 0 26px; padding-left: 22px; line-height: 1.6; }
+.demo-acceso li + li { margin-top: 10px; }
+.demo-acceso .form-note { margin-top: 18px; }

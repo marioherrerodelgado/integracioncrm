@@ -76,7 +76,9 @@ PAREJAS = {
     "/integraciones/migrar-hubspot-a-zoho/": "/en/hubspot-to-zoho-migration/",
     "/servicios/recuperar-zoho-crm/": "/en/fix-zoho-crm/",
 }
-INVERSAS = {en: es for es, en in PAREJAS.items()}
+# La privacidad en inglés es noindex: lleva enlace de idioma, pero no hreflang.
+IDIOMA = {**PAREJAS, "/privacidad/": "/en/privacy/"}
+INVERSAS = {en: es for es, en in IDIOMA.items()}
 # Público: Estados Unidos, y también Reino Unido e Irlanda. Verifactu se queda publicada
 # para quien factura en España, pero fuera del menú y del pie en inglés.
 MENU_EN = [("/en/zoho-consultant/", "Zoho consultant"), ("/en/zoho-integrations/", "Integrations"), ("/en/migrate-to-zoho-crm/", "Migration"),
@@ -116,7 +118,7 @@ def navegacion(url):
     for u, t in ENLACES:
         activo = url == u or (u == "/blog/" and url.startswith("/blog/"))
         partes.append(f'<a href="{u}"{ACTUAL if activo else ""}>{t}</a>')
-    partes.append(f'<a class="idioma" href="{PAREJAS.get(url, "/en/")}" hreflang="en" lang="en" aria-label="EN: view in English">EN</a>')
+    partes.append(f'<a class="idioma" href="{IDIOMA.get(url, "/en/")}" hreflang="en" lang="en" aria-label="EN: view in English">EN</a>')
     partes.append('<a class="button button-small" href="/reservar-reunion/">Reservar reunión</a>')
     return '<nav id="main-nav" class="main-nav" aria-label="Navegación principal">' + "".join(partes) + "</nav>"
 
@@ -178,13 +180,13 @@ def pie_en(url):
             '<p class="footer-lugar">English and Spanish · Remote projects</p></div>'
             f'<nav class="footer-col" aria-label="Services"><h2>Services</h2><ul>{enlaces}</ul></nav></div>'
             '<div class="footer-barra"><p>© <span data-year></span> IntegraciónCRM · Mario Herrero Delgado</p>'
-            '<p><a href="/aviso-legal/" hreflang="es">Legal notice (ES)</a> · <a href="/privacidad/" hreflang="es">Privacy (ES)</a> · <a href="/cookies/" hreflang="es">Cookies (ES)</a></p></div></div></footer>')
+            '<p><a href="/aviso-legal/" hreflang="es">Legal notice (ES)</a> · <a href="/en/privacy/">Privacy</a> · <a href="/cookies/" hreflang="es">Cookies (ES)</a></p></div></div></footer>')
 
 def alternativas(url, h):
     """Etiquetas hreflang, solo en las páginas emparejadas."""
     h = re.sub(r'\n?  <link rel="alternate" hreflang="[^>]*>', "", h)
     es = url if url in PAREJAS else INVERSAS.get(url)
-    if not es:
+    if es not in PAREJAS:
         return h
     B = "https://integracioncrm.com"
     e = "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{B}{u}"/>' for l, u in (("es", es), ("en", PAREJAS[es]), ("x-default", es)))

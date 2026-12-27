@@ -116,8 +116,10 @@ info@integracioncrm.com. Estos datos aparecen en [`/aviso-legal/`](aviso-legal/i
 y [`/privacidad/`](privacidad/index.html); si cambian, hay que actualizarlos en ambas.
 
 - [`/aviso-legal/`](aviso-legal/index.html) — art. 10 LSSI-CE.
-- [`/privacidad/`](privacidad/index.html) — RGPD y LOPDGDD. Declara Formspree y Cloudflare
-  como encargados y la transferencia internacional a EE. UU.
+- [`/privacidad/`](privacidad/index.html) — RGPD y LOPDGDD. Declara los encargados (también
+  Anthropic, la IA que lee las solicitudes en el CRM) y las transferencias internacionales.
+- [`/en/privacy/`](en/privacy/index.html) — la misma política en inglés, `noindex`. **Si cambia
+  una, hay que cambiar la otra.**
 - [`/cookies/`](cookies/index.html) — detalla las cookies de Google Analytics y el
   mecanismo de consentimiento.
 

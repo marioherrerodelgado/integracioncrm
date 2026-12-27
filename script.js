@@ -462,12 +462,13 @@ if (seccionesOscuras.length && !window.matchMedia("(prefers-reduced-motion: redu
    El avance de cada bloque depende de dónde está en la pantalla, así que al
    bajar entran y al subir vuelven. Lo calcula JavaScript en todos los
    navegadores (no todos soportan animation-timeline) y lo escribe en la
-   variable --avance; el aspecto lo pone el CSS. */
+   variable --avance; el aspecto lo pone el CSS.
+   Los formularios, los textos largos y las líneas de garantías no entran aquí:
+   atados al scroll se quedaban medio transparentes en la primera pantalla. */
 const CON_SCROLL = ".section-heading, .services-grid > .service-tile, .panel-grid > .panel,"
   + " .modulos-grid > .pieza, .piezas > .pieza, .garantias > .garantia, .stat-band > div,"
   + " .related-grid > .related-card, .steps li, .faq-list > details, .logo-cloud > *,"
-  + " .form-intro, .lead-form, .monta, .caso-grid > .caso, .tarjetas > .tarjeta,"
-  + " .prose-section, .aside-card, .cta-card, .mini-proof";
+  + " .monta, .caso-grid > .caso, .tarjetas > .tarjeta, .rutas > .ruta, .bento > .caso-bento, .cta-card";
 const candidatosScroll = [...document.querySelectorAll(CON_SCROLL)];
 // Si un bloque ya se mueve, sus hijos no se mueven aparte: las opacidades se
 // multiplicarian y el resultado seria un parpadeo raro.
@@ -489,8 +490,9 @@ if (bloquesScroll.length && "IntersectionObserver" in window && !quietoMov.match
     const alto = window.innerHeight;
     enPantalla.forEach((el) => {
       const caja = el.getBoundingClientRect();
-      // 0 cuando el bloque asoma por abajo, 1 cuando ha subido media pantalla
-      const bruto = (alto - caja.top) / (alto * 0.55);
+      // 0 cuando el bloque asoma por abajo, 1 cuando ha subido una cuarta parte
+      // de la pantalla: a esa altura ya se está leyendo y tiene que verse entero
+      const bruto = (alto - caja.top) / (alto * 0.25);
       const avance = Math.min(1, Math.max(0, bruto - desfase.get(el)));
       el.style.setProperty("--avance", avance.toFixed(3));
     });
@@ -1017,7 +1019,12 @@ if (objetivo && !objetivo.value) {
   const flujo = new URLSearchParams(location.search).get("flujo");
   if (flujo) {
     objetivo.value = flujo;
-    objetivo.closest(".field")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    // Quien viene de una página de Zoho no tiene que repetir qué CRM usa
+    const crmActual = objetivo.form?.querySelector("select[name='crm']");
+    if (crmActual && !crmActual.value && /CRM: Zoho CRM|nuestro Zoho/.test(flujo)) crmActual.value = "Zoho CRM";
+    // Se baja al principio del formulario, no a mitad, y solo si no se ve ya
+    const caja = objetivo.form.getBoundingClientRect();
+    if (caja.top > window.innerHeight * 0.6) window.scrollTo({ top: caja.top + window.scrollY - 90, behavior: "auto" });
   }
 }
 
@@ -1132,4 +1139,16 @@ if (cajasDeTabla.length && "ResizeObserver" in window) {
   };
   const observador = new ResizeObserver((cambios) => cambios.forEach((c) => ajustar(c.target)));
   cajasDeTabla.forEach((caja) => observador.observe(caja));
+}
+
+/* Escena de la portada: el movimiento empieza cuando se ve, no antes. */
+const escena = document.querySelector(".escena");
+if (escena && "IntersectionObserver" in window) {
+  escena.classList.add("espera");
+  const vigiaEscena = new IntersectionObserver((entradas) => {
+    if (!entradas.some((e) => e.isIntersecting)) return;
+    escena.classList.remove("espera");
+    vigiaEscena.disconnect();
+  }, { threshold: 0.45 });
+  vigiaEscena.observe(escena);
 }

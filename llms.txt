@@ -22,8 +22,8 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 ## Centros de formación
 
-- [CRM para centros de formación](https://integracioncrm.com/consultoria-centros-formacion/): CRM para centros de formación: captación, admisiones, matrículas, alumnos, Moodle y documentación conectados en un solo sistema. Diagnóstico gratuito.
-- [CRM para academias y centros de oposiciones](https://integracioncrm.com/servicios/crm-academias-oposiciones/): Gestiona matrículas, cuotas recurrentes, grupos, renovaciones y seguimiento de alumnos en academias y preparadores de oposiciones.
+- [CRM para centros de formación](https://integracioncrm.com/consultoria-centros-formacion/): CRM para centros de formación: captación, matrículas, asistencia, Moodle y documentación de FUNDAE y SEPE en un solo sistema. Precios y diagnóstico gratis.
+- [CRM para academias de oposiciones y cursos](https://integracioncrm.com/servicios/crm-academias-oposiciones/): CRM para academias de oposiciones: cuotas, impagos, grupos, temario, simulacros y convocatorias en la ficha de cada alumno. Con avisos antes de la baja.
 - [CRM para certificados de profesionalidad](https://integracioncrm.com/servicios/crm-certificados-profesionalidad/): Gestiona alumnos, módulos formativos, asistencia, tutorías y documentación de certificados de profesionalidad en un sistema conectado y trazable.
 - [CRM para formación subvencionada](https://integracioncrm.com/servicios/crm-formacion-subvencionada/): Ordena convocatorias, expedientes, documentación y justificación de formación subvencionada con procesos trazables y plazos controlados.
 - [CRM para formación bonificada y FUNDAE](https://integracioncrm.com/servicios/gestion-formacion-bonificada/): CRM para formación bonificada: cómo optimizamos FUNDAE con Moodle, Zoom y firma electrónica, qué datos pide y qué ficheros puede preparar el CRM.
@@ -36,7 +36,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 ## CRM por sectores
 
 - [CRM por sectores adaptado a tu negocio](https://integracioncrm.com/sectores/): CRM adaptado a cada sector: centros de formación, inmobiliarias, clínicas de estética, hostelería, servicios B2B y centros deportivos. Diagnóstico gratuito.
-- [CRM para asesorías y gestorías](https://integracioncrm.com/sectores/crm-asesorias-gestorias/): CRM para asesorías y gestorías: captación de clientes, altas ordenadas, renovaciones y avisos de plazos, con cada expediente y conversación en su ficha.
+- [CRM para asesorías y gestorías con Zoho](https://integracioncrm.com/sectores/crm-asesorias-gestorias/): CRM para asesorías y gestorías: captación de clientes, altas ordenadas, renovaciones y avisos de plazos, con cada expediente y conversación en su ficha.
 - [CRM para clubes y centros deportivos](https://integracioncrm.com/sectores/crm-centros-deportivos/): CRM para centros deportivos, escuelas deportivas y ocio educativo: inscripciones, cuotas, grupos, listas de espera, autorizaciones y familias conectadas.
 - [CRM para clínicas de estética y salud](https://integracioncrm.com/sectores/crm-clinicas-estetica/): CRM para clínicas de estética y salud: leads, valoraciones, presupuestos, citas, recordatorios por WhatsApp y seguimiento de tratamientos conectados.
 - [Zoho CRM para corredores de seguros](https://integracioncrm.com/sectores/crm-corredores-seguros/): CRM para corredores de seguros: pólizas y vencimientos con aviso automático, renovaciones, siniestros, comisiones y cada llamada en la ficha del cliente.
@@ -47,7 +47,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 ## Servicios
 
 - [Auditoría de Zoho CRM para empresas](https://integracioncrm.com/servicios/auditoria-zoho/): Auditamos el Zoho de vuestra empresa: uso, datos, automatizaciones, permisos, integraciones y licencias. Informe con prioridades y mejoras, y las hacemos.
-- [Implementación de Zoho CRM por fases](https://integracioncrm.com/servicios/implementacion-zoho-crm/): Implementación y optimización de Zoho CRM por fases: módulos, pipelines, roles, automatizaciones Deluge, Zoho One y migración de datos.
+- [Implantación de Zoho CRM: fases y precio](https://integracioncrm.com/servicios/implementacion-zoho-crm/): Implantación de Zoho CRM para empresas, por fases y con precio cerrado: configuración, datos, integraciones y formación. Desde 4.500 €, sin licencias.
 - [Aplicaciones de Zoho que implantamos](https://integracioncrm.com/servicios/zoho/): Qué aplicaciones de Zoho implantamos y para qué sirve cada una: CRM, Books, Desk, Analytics, Campaigns, Sign, Creator, People y Zoho One.
 - [Zoho One: precios, qué incluye y ejemplos](https://integracioncrm.com/servicios/zoho-one/): Zoho One en euros: 37 € por empleado o 90 € por usuario flexible. Qué incluye, comparativa con apps sueltas y coste para 5, 15 y 50 usuarios.
 - [Precios de Zoho CRM en euros, por edición](https://integracioncrm.com/servicios/precios-zoho/): Precios de Zoho en euros, a diciembre de 2026: CRM, Zoho One, CRM Plus, Books y Desk, con ejemplos de coste para 5, 15 y 50 usuarios.
@@ -61,7 +61,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 - [Integración de WhatsApp con CRM](https://integracioncrm.com/servicios/integracion-whatsapp-crm/): Integra WhatsApp con tu CRM para centralizar conversaciones, asignar oportunidades y mantener el historial comercial sin copiar datos a mano.
 - [Integración de centralita y telefonía con el CRM](https://integracioncrm.com/servicios/integracion-telefonia-crm/): Integra tu centralita virtual con el CRM (CTI): llamada con un clic, ficha del cliente al sonar, registro automático de llamadas y grabaciones enlazadas.
 - [Integración de Stripe con CRM](https://integracioncrm.com/servicios/stripe-crm/): Stripe conectado al CRM: cada pago, cuota o adeudo SEPA en su ficha, aviso de cobros fallidos y sin pagos repetidos. Con Zoho CRM u otro CRM.
-- [Formación en Zoho CRM y Zoho One](https://integracioncrm.com/servicios/formacion-zoho/): Formación en Zoho CRM y Zoho One para usuarios, administradores y dirección: presencial en toda España u online en directo, con vuestros propios datos.
+- [Formación en Zoho para empresas: CRM y Zoho One](https://integracioncrm.com/servicios/formacion-zoho/): Cursos y formación en Zoho CRM y Zoho One para empresas, por perfiles y con vuestros datos. Presencial en toda España u online en directo.
 - [Curso de Zoho CRM avanzado, para empresas](https://integracioncrm.com/servicios/curso-zoho-crm-avanzado/): Curso avanzado de Zoho CRM para administradores y usuarios expertos: Blueprints, workflows, Deluge, API e informes, con vuestra propia configuración.
 - [Soporte de Zoho CRM en español, por horas](https://integracioncrm.com/servicios/soporte-zoho/): Soporte de Zoho CRM y Zoho One en español: fallos, dudas y mejoras con bolsas de 15, 25 o 55 horas, plazos de respuesta claros e informe de consumo.
 - [Zoho CRM mal implantado: cómo se arregla](https://integracioncrm.com/servicios/recuperar-zoho-crm/): ¿Tenéis Zoho y nadie lo usa? Revisamos campos, datos, permisos y automatizaciones, y os decimos qué arreglar primero y si compensa empezar de cero.
@@ -72,7 +72,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 - [Zoho Campaigns: email marketing con CRM](https://integracioncrm.com/servicios/zoho-campaigns/): Implantamos Zoho Campaigns conectado a Zoho CRM: email, SMS y WhatsApp, segmentación con datos del CRM, automatizaciones y resultados en cada contacto.
 - [Zoho Desk: precios e implantación](https://integracioncrm.com/servicios/zoho-desk/): Implantamos Zoho Desk conectado a Zoho CRM: tickets de todos los canales, asignación, acuerdos de nivel de servicio, base de conocimiento y portal de ayuda.
 - [Zoho Projects: gestión de proyectos](https://integracioncrm.com/servicios/zoho-projects/): Implantamos Zoho Projects conectado a Zoho CRM: la venta cerrada abre el proyecto, con tareas, diagramas de Gantt, control de horas e informes.
-- [Zoho People: gestión de RR. HH.](https://integracioncrm.com/servicios/zoho-people/): Implantamos Zoho People: expedientes de empleados, ausencias y vacaciones, asistencia y horario, incorporaciones, evaluación del desempeño y formación.
+- [Zoho People: asesoramiento e implantación](https://integracioncrm.com/servicios/zoho-people/): Asesoramiento e implantación de Zoho People: expedientes, vacaciones, ausencias y horario. Y cómo pasar los datos a las nóminas de vuestra asesoría.
 - [Zoho Inventory: stock y pedidos](https://integracioncrm.com/servicios/zoho-inventory/): Implantamos Zoho Inventory: stock en varios almacenes, pedidos de compra y venta, lotes y números de serie, envíos, tiendas online y conexión con CRM y Books.
 - [Zoho Recruit: selección de personal](https://integracioncrm.com/servicios/zoho-recruit/): Implantamos Zoho Recruit para empresas y agencias de selección: ofertas en portales, página de empleo, candidatos, entrevistas y automatizaciones.
 

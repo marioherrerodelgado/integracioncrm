@@ -66,7 +66,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 ## English
 
-{salto.join(linea(r) for r in ["/en/"] + [r for r in rutas("en/*/index.html") if r != "/en/thank-you/"])}
+{salto.join(linea(r) for r in ["/en/"] + [r for r in rutas("en/*/index.html") if r not in ("/en/thank-you/", "/en/privacy/")])}
 
 ## Blog
 

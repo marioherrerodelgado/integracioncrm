@@ -1,0 +1,9 @@
+/* Los colores de la portada de día (Aurora) y de noche (Noche) están en styles.css,
+   en el apartado «DEGRADADOS». La hora la decide tema-horario.js. */
+
+/* ---------- Botón de prueba (no se crea en integracioncrm.com) ---------- */
+.prueba-momento { position: fixed; z-index: 70; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; background: white; border: 1px solid #c4cfc9; border-radius: 14px; box-shadow: 0 12px 34px rgba(7,17,31,.24); }
+.prueba-momento button { min-height: 40px; padding: 0 13px; color: #07111f; background: none; border: 0; border-radius: 10px; font: 700 13px/1 var(--body); cursor: pointer; }
+.prueba-momento button[aria-pressed="true"] { color: white; background: #07111f; }
+body:has(.main-nav.open) .prueba-momento { visibility: hidden; }
+@media (max-width: 620px) { .prueba-momento { left: 14px; transform: none; } body:has(.cookie-banner) .prueba-momento { bottom: auto; top: 78px; } }

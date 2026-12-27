@@ -36,7 +36,7 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 - [Sobre nosotros]({B}/sobre-nosotros/): el equipo, su enfoque de trabajo y la trayectoria de Mario Herrero Delgado (fundador y CEO; consultor senior de CRM).
 - [Servicios]({B}/servicios/): catálogo completo de servicios de CRM, integración y automatización.
-- [CRM a medida y portales para clientes]({B}/crm-a-medida/): el punto diferencial: sobre el CRM existente (Zoho u otro) o uno creado desde cero, una interfaz a medida para cada puesto y portales de clientes, agentes o alumnos con la marca de la empresa. Demo con datos ficticios: {B}/demo/
+- [CRM a medida y portales para clientes]({B}/crm-a-medida/): el punto diferencial: sobre el CRM existente (Zoho u otro) o uno creado desde cero, una interfaz a medida para cada puesto y portales de clientes, agentes o alumnos con la marca de la empresa. Demo del CRM con datos ficticios, dejando nombre y correo: {B}/demo/
 - [CRM para pymes]({B}/crm-para-pymes/): cómo elegir e implantar un CRM en una pequeña o mediana empresa de cualquier sector.
 - [Consultor de Zoho CRM y Zoho One]({B}/consultor-zoho-crm/): consultoría independiente de Zoho, sin revender licencias; diferencia entre partner y consultor.
 - [Consultor Zoho CRM en Madrid]({B}/consultor-zoho-crm-madrid/): implantación, Zoho One, Deluge e integraciones, con reuniones presenciales en Madrid y trabajo en remoto.

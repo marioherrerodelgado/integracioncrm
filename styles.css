@@ -1844,7 +1844,7 @@ html[lang="es"] :is(.page-hero .button:not(.button-light, .button-borde), .lead-
 
 /* ===========================================================
    DEGRADADOS: Aurora en toda la web y Noche solo en la portada
-   La portada recibe data-tema="noche" de tema.js según la hora.
+   La portada recibe data-momento="noche" de tema-horario.js según la hora.
    =========================================================== */
 .button-verde, html[lang="es"] :is(.page-hero .button:not(.button-light, .button-borde), .lead-form button[type="submit"]) { background: linear-gradient(135deg, #4cf0b4, #22d7a0); border-color: transparent; background-origin: border-box; }
 .hero-portada { background: linear-gradient(180deg, transparent 62%, white 97%), radial-gradient(48% 52% at 6% 8%, #86f3c4 0, transparent 100%), radial-gradient(44% 50% at 97% 4%, #a6e2ff 0, transparent 100%), radial-gradient(46% 40% at 60% 40%, #f0fcdc 0, transparent 100%), radial-gradient(50% 40% at 20% 62%, #b8f3ee 0, transparent 100%), #f3fdf8; }
@@ -1863,14 +1863,72 @@ html[lang="es"] .page-hero { background: linear-gradient(180deg, transparent 55%
 html[lang="es"] .page-hero::after { display: none; }
 
 /* Noche */
-[data-tema="noche"] .hero-portada { padding-bottom: 84px; background: radial-gradient(62% 40% at 50% 68%, rgba(45,230,166,.95) 0, rgba(24,176,124,.7) 42%, transparent 100%), radial-gradient(40% 34% at 92% 0%, #0f5d6e 0, transparent 100%), radial-gradient(40% 34% at 4% 12%, #0b5a45 0, transparent 100%), linear-gradient(180deg, #07111f 0, #082b2a 60%, #07201f 100%); }
-[data-tema="noche"] .hero-portada h1 { color: white; }
-[data-tema="noche"] .hero-portada h1 em { background-image: linear-gradient(95deg, #86f7c0, #7fe3f2); }
-[data-tema="noche"] .hero-portada .eyebrow { color: #a8f5cf; }
-[data-tema="noche"] .hero-portada :is(.hero-lead, .garantias-linea) { color: #dbe9e8; }
-[data-tema="noche"] .hero-portada .button-borde { color: white; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.34); }
-[data-tema="noche"] .hero-portada .hero-actions .button:focus-visible { outline-color: white; }
-[data-tema="noche"] .escena { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 40px 90px rgba(0,0,0,.35); }
-[data-tema="noche"] .escena figcaption { width: fit-content; margin: 16px auto 18px; padding: 7px 14px; color: var(--ink); background: rgba(255,255,255,.9); border-radius: 99px; }
-[data-tema="noche"] .escena .portal-mini { border: 1px solid rgba(255,255,255,.16); }
-@media (max-width: 720px) { [data-tema="noche"] .hero-portada { padding-bottom: 56px; } }
+[data-momento="noche"] .hero-portada { padding-bottom: 84px; background: radial-gradient(62% 40% at 50% 68%, rgba(45,230,166,.95) 0, rgba(24,176,124,.7) 42%, transparent 100%), radial-gradient(40% 34% at 92% 0%, #0f5d6e 0, transparent 100%), radial-gradient(40% 34% at 4% 12%, #0b5a45 0, transparent 100%), linear-gradient(180deg, #07111f 0, #082b2a 60%, #07201f 100%); }
+[data-momento="noche"] .hero-portada h1 { color: white; }
+[data-momento="noche"] .hero-portada h1 em { background-image: linear-gradient(95deg, #86f7c0, #7fe3f2); }
+[data-momento="noche"] .hero-portada .eyebrow { color: #a8f5cf; }
+[data-momento="noche"] .hero-portada :is(.hero-lead, .garantias-linea) { color: #dbe9e8; }
+[data-momento="noche"] .hero-portada .button-borde { color: white; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.34); }
+[data-momento="noche"] .hero-portada .hero-actions .button:focus-visible { outline-color: white; }
+[data-momento="noche"] .escena { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 40px 90px rgba(0,0,0,.35); }
+[data-momento="noche"] .escena figcaption { width: fit-content; margin: 16px auto 18px; padding: 7px 14px; color: var(--ink); background: rgba(255,255,255,.9); border-radius: 99px; }
+[data-momento="noche"] .escena .portal-mini { border: 1px solid rgba(255,255,255,.16); }
+@media (max-width: 720px) { [data-momento="noche"] .hero-portada { padding-bottom: 56px; } }
+
+/* ---------- Móvil: nada se monta encima de nada ---------- */
+/* El desplazamiento de entrada no reserva sitio: en columnas estrechas la última
+   fila caía sobre el bloque siguiente. En móvil solo se funde, sin moverse. */
+@media (max-width: 900px) { .con-scroll, .aparece { transform: none; } }
+.logo-cloud + .flow-scroll { margin-top: 52px; }
+/* Los flotantes se apartan al bajar (la clase la pone script.js) */
+@media (max-width: 600px) {
+  .flotantes-fuera :is(.whatsapp, .cta-fijo, .subir) { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+}
+@media (max-width: 720px) {
+  /* Con position static, el punto animado se iba a la esquina de la tarjeta */
+  .flow-line-one { position: relative; }
+  /* El formulario de la portada va detrás de su título, no delante */
+  .hero ~ .audit-section .form-layout .lead-form { order: 0; }
+}
+/* Zonas de toque cómodas para el dedo */
+@media (max-width: 1199px), (pointer: coarse) {
+  .hero-actions .text-link, .section .text-link { min-height: 44px; }
+  .monta-probar { min-height: 44px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a, .footer-barra a { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 0; line-height: 1.35; }
+}
+
+/* /demo/: nuestro CRM en modo prueba, dentro de la página */
+.demo-imagen { display: block; width: 100%; height: auto; margin-bottom: 28px; border: 1px solid rgba(8,20,38,.14); border-radius: 14px; box-shadow: 0 18px 44px rgba(8,20,38,.16); }
+.demo-dentro { padding-top: 28px; }
+.demo-dentro .container { width: min(1640px, calc(100% - 40px)); max-width: none; }
+.demo-tapa { padding: 40px 24px; text-align: center; }
+.demo-tapa h2 { margin: 0 0 20px; }
+.demo-dentro.abierta .demo-tapa, .demo-dentro:not(.abierta) .demo-ventana { display: none; }
+.demo-ventana { display: flex; flex-direction: column; height: clamp(560px, calc(100dvh - 130px), 940px); scroll-margin-top: 92px; overflow: hidden; border: 1px solid #0c1c33; border-radius: 16px; background: #081426; box-shadow: 0 24px 60px rgba(8,20,38,.22); }
+.demo-barra { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; color: #fff; font-size: 14px; }
+.demo-barra strong { flex: 1; min-width: 0; }
+.demo-barra a, .demo-barra button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.demo-barra a { border-color: #2de6a6; background: #2de6a6; color: #081426; }
+.demo-marco { flex: 1; min-height: 0; background: #f3f6f6; }
+.demo-marco iframe { display: block; width: 100%; height: 100%; border: 0; }
+.demo-pie { margin: 14px 0 0; text-align: center; font-size: 14px; }
+.demo-dentro.completa .demo-ventana { position: fixed; inset: 0; z-index: 1000; height: auto; padding-bottom: env(safe-area-inset-bottom); border: 0; border-radius: 0; }
+.demo-dentro.completa .demo-barra { padding-top: max(6px, env(safe-area-inset-top)); }
+body.demo-completa { overflow: hidden; }
+body.con-demo .demo-portada { display: none; }
+body.con-demo .demo-dentro { padding-top: 110px; }
+@media (max-width: 600px) { .demo-barra strong { display: none; } .demo-barra a { flex: 1; justify-content: center; } }
+.page-hero.demo-portada { padding-bottom: 34px; }
+.demo-portada + .audit-section { padding-top: 48px; }
+body.con-demo > .whatsapp, body.con-demo > .subir { display: none; }
+
+/* Retoques de móvil: nada que se toque por debajo de 44 px ni letra de 9 px */
+@media (max-width: 900px) { .compartir a, .compartir button { display: inline-flex; align-items: center; min-height: 44px; } }
+.date-option small, .date-option em { font-size: 11px; }
+/* El formulario de la demo se ve entero desde el principio, sin fundido al bajar */
+[data-demo-puerta] :is(.form-intro, .lead-form) { opacity: 1; transform: none; animation: none; }
+.demo-acceso h2 { margin: 0 0 18px; font-size: clamp(26px, 3vw, 34px); }
+.demo-acceso ol { margin: 0 0 26px; padding-left: 22px; line-height: 1.6; }
+.demo-acceso li + li { margin-top: 10px; }
+.demo-acceso .form-note { margin-top: 18px; }

@@ -485,15 +485,19 @@ if (bloquesScroll.length && "IntersectionObserver" in window && !quietoMov.match
 
   const enPantalla = new Set();
   let pendienteMov = false;
+  // En móvil el bloque termina de aparecer nada más asomar y sin desfase: se lee
+  // de arriba abajo y no puede quedarse a medias mientras se está leyendo.
+  const estrecha = window.matchMedia("(max-width: 900px)");
   const pintarMov = () => {
     pendienteMov = false;
     const alto = window.innerHeight;
+    const recorrido = estrecha.matches ? .14 : .25;
     enPantalla.forEach((el) => {
       const caja = el.getBoundingClientRect();
       // 0 cuando el bloque asoma por abajo, 1 cuando ha subido una cuarta parte
-      // de la pantalla: a esa altura ya se está leyendo y tiene que verse entero
-      const bruto = (alto - caja.top) / (alto * 0.25);
-      const avance = Math.min(1, Math.max(0, bruto - desfase.get(el)));
+      // de la pantalla (menos en móvil): a esa altura ya se está leyendo
+      const bruto = (alto - caja.top) / (alto * recorrido);
+      const avance = Math.min(1, Math.max(0, bruto - (estrecha.matches ? 0 : desfase.get(el))));
       el.style.setProperty("--avance", avance.toFixed(3));
     });
   };
@@ -1047,7 +1051,7 @@ if (!document.querySelector(".whatsapp")) {
    de WhatsApp. No se pone en las páginas donde ya se está pidiendo la auditoría
    ni mientras el aviso de cookies ocupa esa zona (eso último, en el CSS). */
 const RUTA = location.pathname;
-if (!document.querySelector(".cta-fijo") && !["/auditoria-crm-gratis/", "/reservar-reunion/", "/gracias/"].includes(RUTA)) {
+if (!document.querySelector(".cta-fijo") && !["/auditoria-crm-gratis/", "/reservar-reunion/", "/gracias/", "/demo/"].includes(RUTA)) {
   const cta = document.createElement("a");
   cta.className = "cta-fijo";
   // Si la página tiene su propio formulario, lleva a él y se aparta al llegar
@@ -1093,6 +1097,84 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
     requestAnimationFrame(verSubir);
   }, { passive: true });
   verSubir();
+}
+
+/* En móvil los botones flotantes tapaban lo que se estaba leyendo. Al bajar se
+   apartan y al subir un poco vuelven. Tampoco salen encima de un formulario ni
+   del pie, que ya tienen sus propios botones de contacto. */
+{
+  const movil = window.matchMedia("(max-width: 600px)");
+  const estorban = document.querySelectorAll("form, .site-footer");
+  let ultimoY = window.scrollY;
+  let bajando = false;
+  const apartar = () => {
+    const y = Math.max(0, window.scrollY);
+    // Margen de 8px: el rebote de iOS y el temblor del dedo no cuentan
+    if (Math.abs(y - ultimoY) > 8) { bajando = y > ultimoY; ultimoY = y; }
+    const encima = [...estorban].some((el) => {
+      const { top, bottom, height } = el.getBoundingClientRect();
+      return height > 0 && top < window.innerHeight && bottom > window.innerHeight - 90;
+    });
+    document.body.classList.toggle("flotantes-fuera", movil.matches && ((bajando && y > 80) || encima));
+  };
+  window.addEventListener("scroll", apartar, { passive: true });
+  window.addEventListener("resize", apartar);
+  apartar();
+}
+
+/* /demo/: abre nuestro CRM en modo prueba dentro de la página. Quién entra lo
+   decide el propio CRM (correo y código): aquí no se pide ni se guarda ningún
+   dato. En el móvil ocupa toda la pantalla (un marco pequeño que se desplaza
+   dentro de otro no hay quien lo use). */
+{
+  const dentro = document.querySelector("[data-demo]");
+  if (dentro) {
+    const puerta = document.querySelector("[data-demo-puerta]");
+    const ventana = dentro.querySelector("[data-demo-ventana]");
+    const marco = dentro.querySelector("[data-demo-marco]");
+    const ampliar = dentro.querySelector("[data-demo-ampliar]");
+    const abrir = dentro.querySelector("[data-demo-abrir]");
+    const movil = window.matchMedia("(max-width: 900px)");
+    // A pantalla completa, lo de detrás ni se desplaza ni recibe el foco
+    const fuera = document.querySelectorAll(".skip-link, .site-header, .site-footer, .demo-portada");
+    const completa = (si) => {
+      dentro.classList.toggle("completa", si);
+      document.body.classList.toggle("demo-completa", si);
+      fuera.forEach((el) => { el.inert = si; });
+      ampliar.setAttribute("aria-pressed", String(si));
+      ampliar.textContent = si ? "Salir" : "Pantalla completa";
+    };
+    const poner = () => {
+      if (!marco.firstChild) {
+        const f = document.createElement("iframe");
+        f.src = `${dentro.dataset.demo}?${new URLSearchParams(origenVisita || { fuente: "directo" })}`;
+        f.title = "CRM en modo prueba, con datos inventados";
+        marco.append(f);
+      }
+      dentro.classList.add("abierta");
+      if (movil.matches) completa(true);
+    };
+    document.querySelector("[data-demo-entrar]").addEventListener("click", () => {
+      puerta.hidden = true;
+      dentro.hidden = false;
+      document.body.classList.add("con-demo");
+      poner();
+      ventana.scrollIntoView({ block: "start" });
+      ampliar.focus({ preventScroll: true });
+    });
+    // El CRM solo avisa de que alguien ha entrado, sin decir quién
+    window.addEventListener("message", (e) => {
+      if (e.origin === new URL(dentro.dataset.demo).origin && e.data === "demo:dentro") medir("generate_lead", { tipo_formulario: "Acceso a la demo del CRM", pagina: paginaDeOrigen, fuente: origenVisita?.fuente || "directo", campana: origenVisita?.campana || "" });
+    });
+    abrir.addEventListener("click", () => { poner(); ampliar.focus({ preventScroll: true }); });
+    ampliar.addEventListener("click", () => {
+      const si = !dentro.classList.contains("completa");
+      completa(si);
+      // En el móvil, salir es cerrar: el CRM se queda como estaba para volver
+      if (!si && movil.matches) { dentro.classList.remove("abierta"); abrir.focus(); }
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dentro.classList.contains("completa")) ampliar.click(); });
+  }
 }
 
 /* Clics que indican intención de contacto. Delegado en el documento para cubrir

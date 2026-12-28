@@ -235,6 +235,16 @@ timeOptions?.querySelectorAll(".time-option").forEach((button, index) => {
   if (index === 0) button.click();
 });
 
+/* Si el CRM no confirma en 8 segundos que ha guardado la solicitud, sale un segundo
+   correo por Formspree que lo dice, para apuntarla a mano. */
+const avisarSiFaltaEnCrm = async (guardado, url, data) => {
+  const tope = new Promise((listo) => setTimeout(listo, 8000, false));
+  if (await Promise.race([guardado, tope])) return;
+  data.set("_subject", `REVISAR: puede faltar en el CRM — ${data.get("nombre") || data.get("email") || "solicitud web"}`);
+  data.set("aviso", "El CRM no ha confirmado que guardara esta solicitud. Comprueba si está y, si no, apúntala a mano.");
+  fetch(url, { method: "POST", headers: { Accept: "application/json" }, body: data, keepalive: true }).catch(() => {});
+};
+
 document.querySelectorAll("[data-mail-form]").forEach((form) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -258,9 +268,9 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     if (status) status.textContent = EN ? "Sending your request…" : "Enviando solicitud…";
     if (submitButton) submitButton.disabled = true;
 
-    // Copia para el panel interno (Supabase, vía /api/contacto). No se espera su
-    // respuesta: el aviso por correo sigue llegando por Formspree aunque esto falle.
-    fetch("/api/contacto", { method: "POST", body: data, keepalive: true }).catch(() => {});
+    // Copia para el CRM, vía /api/contacto. El correo de Formspree sale a la vez,
+    // sin esperarla; si el CRM falla, avisarSiFaltaEnCrm manda otro que lo dice.
+    const guardado = fetch("/api/contacto", { method: "POST", body: data, keepalive: true }).then((r) => r.ok, () => false);
 
     try {
       const response = await fetch(form.action, {
@@ -269,6 +279,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
         body: data
       });
       if (!response.ok) throw new Error("Automatic delivery unavailable");
+      const avisado = avisarSiFaltaEnCrm(guardado, form.action, data);
       const lead = { tipo_formulario: form.dataset.formType || "Consulta web", pagina: paginaDeOrigen, fuente: origenVisita?.fuente || "directo", campana: origenVisita?.campana || "" };
       // Formularios de descarga: al enviarse, se muestra el enlace al archivo
       const descarga = form.dataset.descarga && document.querySelector(form.dataset.descarga);
@@ -285,7 +296,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
       if (status) status.textContent = EN ? "Request received. ✓" : "Solicitud recibida. ✓";
       form.reset();
       let ido = false;
-      const irAGracias = () => { if (!ido) { ido = true; location.assign(EN ? "/en/thank-you/" : "/gracias/"); } };
+      const irAGracias = async () => { if (!ido) { ido = true; await avisado; location.assign(EN ? "/en/thank-you/" : "/gracias/"); } };
       medir("generate_lead", { ...lead, event_callback: irAGracias, event_timeout: 1500 });
       setTimeout(irAGracias, typeof window.gtag === "function" ? 1600 : 0);
       return;

@@ -1,10 +1,14 @@
 # Vigilancia de integracioncrm.com
-# Cada 10 minutos comprueba que la web responde. Si algo falla abre una
+# Comprueba que la web responde y que los formularios pueden escribir en el CRM.
+# Se pide cada 10 minutos, pero GitHub la ejecuta unas pocas veces al día. Si algo falla abre una
 # incidencia (llega por email a quien vigila el repositorio) y la cierra sola
 # cuando la web se recupera: un aviso al caer y otro al volver, no uno cada 10 min.
 #
 # Limitación: se comprueba desde servidores de GitHub. Un bloqueo que solo afecte
 # a un operador español (como el de Vodafone) no se detecta desde aquí.
+#
+# GitHub desactiva las tareas programadas de un repositorio tras 60 días sin
+# actividad (pasó el 2-12-2026). comprobaciones.yml la reactiva en cada publicación.
 #
 # Prueba manual: pestaña Actions → "Vigilancia de la web" → Run workflow
 # (con "simular" activado abre una incidencia de prueba; la siguiente ejecución normal la cierra).
@@ -77,6 +81,7 @@ jobs:
           comprobar "Blog" "$BASE/blog/" 200 "Blog de CRM"
           comprobar "Sitemap" "$BASE/sitemap.xml" 200 "<urlset"
           comprobar "Hoja de estilos" "$BASE/styles.css" 200
+          comprobar "Formularios: entrada al CRM" "$BASE/api/contacto/estado" 200 '"ok":true'
           redirige "Redirección desde www" "https://www.integracioncrm.com/" "$BASE/"
 
           fin=$(echo | openssl s_client -servername integracioncrm.com -connect integracioncrm.com:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)

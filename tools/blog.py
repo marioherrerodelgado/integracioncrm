@@ -145,7 +145,8 @@ def fecha_larga(iso):
 
 def trozos_web():
     base = open(os.path.join(RAIZ, "servicios", "crm-academias-oposiciones", "index.html"), encoding="utf-8").read()
-    cabecera = base[base.index("<body>"):base.index('<main id="contenido">')].replace(' aria-current="page"', "")
+    # La página de base puede llevar una clase propia en <body>; el blog no la usa
+    cabecera = "<body>" + base[re.search(r"<body[^>]*>", base).end():base.index('<main id="contenido">')].replace(' aria-current="page"', "")
     pie = base[base.index("</main>"):]
     return cabecera, pie
 

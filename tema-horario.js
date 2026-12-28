@@ -1,6 +1,6 @@
 /* Portada según la hora de España: Aurora de 8:00 a 20:00 y Noche el resto.
    Va en el <head> sin defer para decidir antes de pintar: así no hay destello.
-   Sin JavaScript se ve Aurora, que es el aspecto por defecto en tema-horario.css. */
+   Sin JavaScript se ve Aurora, que es el aspecto por defecto en styles.css. */
 (() => {
   const DIA_DESDE = 8;
   const DIA_HASTA = 20;

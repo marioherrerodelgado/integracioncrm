@@ -23,7 +23,7 @@ Trabajamos con Zoho, así que empiezo por lo que va en nuestra contra.
 
 **Zoho CRM no tiene conexión con los portales inmobiliarios españoles.** En su propia página para el sector nombra integraciones con Zillow, MagicBricks o 99acres, que son de Estados Unidos y la India. **Ni Idealista, ni Fotocasa, ni pisos.com.**
 
-Y no es un olvido fácil de resolver: Idealista publica una única API, la de búsqueda, y su acceso es **por aprobación previa**, no abierto. Conectar tu cartera desde un CRM general significa desarrollo a medida y mantenimiento.
+Y no es un olvido fácil de resolver: Idealista publica una única API, la de búsqueda, y su acceso es **por aprobación previa**, no abierto. Conectar tu cartera desde un CRM general significa desarrollo a medida y mantenimiento. Lo que sí se puede automatizar es la entrada de los contactos: mira [Zoho con Idealista y Fotocasa](/integraciones/zoho-idealista-fotocasa/).
 
 Un CRM del sector, en cambio, ya viene con:
 - **Publicación automática en los portales**, con sus pasarelas contratadas

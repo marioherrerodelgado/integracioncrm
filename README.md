@@ -85,6 +85,11 @@ dispositivo y si es el inicio de una visita. Solo cuenta en `integracioncrm.com`
 página excluye ese navegador. Se ve en el CRM:
 Performance global → Visitas a las webs.
 
+## Si falla el CRM
+
+- Al enviarse un formulario, si el CRM no confirma en 8 segundos que lo ha guardado, sale un segundo
+  correo por Formspree con el asunto «REVISAR: puede faltar en el CRM» (`avisarSiFaltaEnCrm`, en `script.js`).
+
 ## Despliegue
 
 ```bash

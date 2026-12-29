@@ -36,7 +36,7 @@ Aviso por delante: trabajamos con Zoho. Por eso cada dato lleva su fuente, para 
 
 ## El precio, cara a cara
 
-| | Gratis | Plan de entrada | Primer plan con automatizaciones |
+| CRM | Gratis | Plan de entrada | Primer plan con automatizaciones |
 | --- | --- | --- | --- |
 | **Zoho CRM** | 3 usuarios | 14 € | **23 €** |
 | **Pipedrive** | No | 14 € | **39 €** |
@@ -64,7 +64,7 @@ Ninguno engaña: todo está publicado. Pero hay que leerlo.
 
 Importa más de lo que parece, sobre todo si trabajas con datos de salud, menores o administraciones.
 
-| | Centros en la UE |
+| CRM | Centros en la UE |
 | --- | --- |
 | **Zoho** | Ámsterdam y Dublín, dándote de alta en zoho.eu |
 | **HubSpot** | Fráncfort. Se asigna según tu IP al registrarte, y solo se puede migrar desde EE. UU. hacia la UE, no al revés |

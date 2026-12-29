@@ -1043,6 +1043,14 @@ if (objetivo && !objetivo.value) {
   }
 }
 
+/* Los botones flotantes van en una zona con nombre, para que el lector de pantalla
+   la encuentre y se la pueda saltar. */
+const flotantes = document.createElement("div");
+flotantes.className = "flotantes";
+flotantes.setAttribute("role", "region");
+flotantes.setAttribute("aria-label", EN ? "Quick contact" : "Contacto rápido");
+document.body.appendChild(flotantes);
+
 /* Botón de WhatsApp. Se inserta desde aquí para que esté en todas las páginas,
    también en las del blog, sin repetir el marcado en cada HTML. */
 if (!document.querySelector(".whatsapp")) {
@@ -1054,7 +1062,7 @@ if (!document.querySelector(".whatsapp")) {
   whatsapp.setAttribute("aria-label", EN ? "WhatsApp Chat with Mario (opens in a new window)" : "WhatsApp Hablar con Mario (se abre en una ventana nueva)");
   whatsapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="/iconos.svg#i-whatsapp"/></svg>'
     + `<span aria-hidden="true">WhatsApp <small>${EN ? "Chat with Mario" : "Hablar con Mario"}</small></span>`;
-  document.body.appendChild(whatsapp);
+  flotantes.appendChild(whatsapp);
 }
 
 /* Botón fijo de auditoría en móvil. En el móvil, el botón del principio se
@@ -1069,7 +1077,7 @@ if (!document.querySelector(".cta-fijo") && !["/auditoria-crm-gratis/", "/reserv
   const propio = document.querySelector("#contacto [data-mail-form]");
   cta.href = propio ? "#contacto" : "/auditoria-crm-gratis/";
   cta.textContent = propio ? "Cuéntame tu caso" : "Auditoría gratis";
-  document.body.appendChild(cta);
+  flotantes.appendChild(cta);
   const enFormulario = () => {
     if (!propio) return false;
     const { top, bottom } = propio.getBoundingClientRect();
@@ -1096,7 +1104,7 @@ if (document.documentElement.scrollHeight > window.innerHeight * 3.5) {
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     document.querySelector("header a, header button")?.focus({ preventScroll: true });
   });
-  document.body.appendChild(arriba);
+  flotantes.appendChild(arriba);
   let pendienteSubir = false;
   const verSubir = () => {
     pendienteSubir = false;
@@ -1219,16 +1227,20 @@ document.addEventListener("click", (event) => {
 const cajasDeTabla = document.querySelectorAll(".table-scroll, .articulo .tabla");
 if (cajasDeTabla.length && "ResizeObserver" in window) {
   const titulos = [...document.querySelectorAll("main h2, main h3")];
+  const tituloDe = (c) => titulos.filter((t) => t.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
   const ajustar = (caja) => {
     if (caja.scrollWidth <= caja.clientWidth + 1) {
       ["tabindex", "role", "aria-label"].forEach((a) => caja.removeAttribute(a));
       return;
     }
-    const titulo = titulos.filter((t) => t.compareDocumentPosition(caja) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    const titulo = tituloDe(caja);
     const texto = titulo?.textContent.trim().replace(/\.$/, "");
+    // Varias tablas bajo el mismo titular: se numeran para distinguirlas
+    const hermanas = [...cajasDeTabla].filter((c) => tituloDe(c) === titulo);
+    const orden = hermanas.length > 1 ? ` (${hermanas.indexOf(caja) + 1})` : "";
     caja.setAttribute("tabindex", "0");
     caja.setAttribute("role", "region");
-    caja.setAttribute("aria-label", (EN ? "Table" : "Tabla") + (texto ? `: ${texto}` : ""));
+    caja.setAttribute("aria-label", (EN ? "Table" : "Tabla") + (texto ? `: ${texto}` : "") + orden);
   };
   const observador = new ResizeObserver((cambios) => cambios.forEach((c) => ajustar(c.target)));
   cajasDeTabla.forEach((caja) => observador.observe(caja));

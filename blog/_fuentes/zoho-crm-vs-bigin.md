@@ -21,7 +21,7 @@ La respuesta corta: **si sois hasta cinco personas, con una venta sencilla y nad
 
 ## Los precios, en euros
 
-| | Bigin | Zoho CRM |
+| Aspecto | Bigin | Zoho CRM |
 | --- | --- | --- |
 | Gratis | 1 usuario, 500 registros | 3 usuarios |
 | Primer plan de pago | Express, 7 € | Estándar, 14 € |
@@ -34,7 +34,7 @@ Para cinco personas, un año cuesta **720 € en Bigin Premier** y **1.380 € e
 
 ## Qué incluye cada plan de Bigin
 
-| | Gratis | Express | Premier | Bigin 360 |
+| Aspecto | Gratis | Express | Premier | Bigin 360 |
 | --- | --- | --- | --- | --- |
 | Flujos de ventas | 1 | 3 por equipos | 5 por equipos | 15 por equipos |
 | Registros | 500 | 50.000 | 100.000 | 1.000.000 |

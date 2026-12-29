@@ -21,7 +21,7 @@ Trabajamos con Zoho, así que el sesgo queda declarado. Cada dato lleva su fuent
 
 ## El plan gratuito, que es donde casi todos empiezan
 
-| | Zoho CRM | HubSpot |
+| Aspecto | Zoho CRM | HubSpot |
 | --- | --- | --- |
 | Usuarios | 3 | 2 |
 | Contactos | Sin tope publicado en la edición gratuita | **1.000** |

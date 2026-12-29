@@ -21,7 +21,7 @@ Implantamos Zoho, no Dynamics. Lo decimos antes de empezar, y por eso los datos 
 
 ## Los precios
 
-| | Dynamics 365 Sales | Zoho CRM |
+| Aspecto | Dynamics 365 Sales | Zoho CRM |
 | --- | --- | --- |
 | Gratis | No aparece en su página de precios | 3 usuarios |
 | Entrada | Professional, 56,30 € | Estándar, 14 € |

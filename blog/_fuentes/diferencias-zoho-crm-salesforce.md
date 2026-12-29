@@ -21,7 +21,7 @@ Trabajamos con Zoho, así que dejamos claro el sesgo desde el principio. Por eso
 
 Salesforce cambió toda su gama el 3 de septiembre de 2026: desaparecieron Professional, Enterprise y Unlimited, y llegaron Pro, Core, Avanzado y Max. Estos son los precios que publica hoy en su [página de precios de Sales Cloud](https://www.salesforce.com/es/sales/pricing/), frente a los de [Zoho CRM](https://www.zoho.com/es-xl/crm/zohocrm-pricing.html):
 
-| | Salesforce | Zoho CRM |
+| Aspecto | Salesforce | Zoho CRM |
 | --- | --- | --- |
 | Gratis | Free Suite, 2 usuarios | 3 usuarios |
 | Entrada | Suite Starter, 25 € | Estándar, 14 € |

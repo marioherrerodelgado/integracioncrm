@@ -17,7 +17,7 @@ Zoho CRM y HubSpot son las dos opciones que más aparecen cuando un centro de fo
 
 ## La comparación en una tabla
 
-| | Zoho CRM | HubSpot |
+| Aspecto | Zoho CRM | HubSpot |
 | --- | --- | --- |
 | Punto fuerte | Adaptación profunda y una suite muy completa | Captación, marketing y facilidad de uso |
 | Modelar cursos, grupos y expedientes | Con módulos personalizados, según la edición | Con objetos personalizados, en los planes superiores |

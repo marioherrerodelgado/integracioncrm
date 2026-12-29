@@ -56,4 +56,4 @@ Las funciones de cada herramienta cambian con frecuencia. Antes de contratar, re
 
 [[auditoria]]
 
-Si quieres ver cómo planteamos el proceso completo, en [integración de WhatsApp con CRM](/servicios/integracion-whatsapp-crm/) explicamos cómo trabajamos.
+Si quieres ver cómo planteamos el proceso completo, en [integración de WhatsApp con CRM](/servicios/integracion-whatsapp-crm/) explicamos cómo trabajamos. Y si ya usáis Zoho y queréis que alguien lo deje conectado, este es nuestro [consultor de Zoho CRM](/consultor-zoho-crm/).

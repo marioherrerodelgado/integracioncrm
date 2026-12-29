@@ -19,7 +19,7 @@ Esto es lo que dicen sus páginas oficiales a 24 de diciembre de 2026. No es una
 
 ## La comparación rápida
 
-| | Qué destaca | Cómo se paga, según su web |
+| Herramienta | Qué destaca | Cómo se paga, según su web |
 | --- | --- | --- |
 | **Zoho CRM** | Agentes que configuran perfiles, funciones, permisos, revisiones y segmentos | En Professional, Enterprise, Ultimate, Zoho One y CRM Plus |
 | **HubSpot** | Atención al cliente, prospección, datos y agentes propios | Para clientes Starter, Professional y Enterprise. Los personalizados gastan créditos |

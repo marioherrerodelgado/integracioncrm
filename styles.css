@@ -209,10 +209,11 @@ svg { display: block; }
 .aside-card .button { width: 100%; }
 .aside-card small { display: block; margin-top: 14px; color: #8495a8; text-align: center; }
 .aside-card .aside-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 16px 0 0; }
-.aside-card .aside-enlaces a { color: #cfe9dc; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.aside-card .aside-enlaces a { display: inline-flex; align-items: center; min-height: 24px; color: #cfe9dc; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .related-services { padding-top: 0; }
 /* Tres columnas solo si caben tarjetas legibles; si no, pasa a dos o a una sola */
 .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.related-pares { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .related-card { padding: 25px; background: white; border: 1px solid var(--line); border-radius: 14px; }
 .related-card strong { display: block; margin-bottom: 7px; font-family: var(--display); }
 .related-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
@@ -866,7 +867,7 @@ body { background: none; }
 .ficha svg { width: 17px; height: 17px; flex: none; color: #8a97a4; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: color .14s ease; }
 .ficha:has(input:checked) { color: var(--ink); background: rgba(41,199,130,.12); border-color: var(--mint-dark); }
 .ficha:has(input:checked) svg { color: var(--mint-dark); }
-.ficha:has(input:focus-visible) { outline: 3px solid rgba(41,199,130,.42); outline-offset: 2px; }
+.ficha:has(input:focus-visible) { outline: 3px solid var(--verde-texto); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .ficha:hover { border-color: #c1cec6; } }
 
 .monta-resultado { padding: 22px; background: var(--ink); border-radius: 20px; }
@@ -1921,7 +1922,7 @@ body.con-demo .demo-dentro { padding-top: 110px; }
 @media (max-width: 600px) { .demo-barra strong { display: none; } .demo-barra a { flex: 1; justify-content: center; } }
 .page-hero.demo-portada { padding-bottom: 34px; }
 .demo-portada + .audit-section { padding-top: 48px; }
-body.con-demo > .whatsapp, body.con-demo > .subir { display: none; }
+body.con-demo .whatsapp, body.con-demo .subir { display: none; }
 
 /* Retoques de móvil: nada que se toque por debajo de 44 px ni letra de 9 px */
 @media (max-width: 900px) { .compartir a, .compartir button { display: inline-flex; align-items: center; min-height: 44px; } }

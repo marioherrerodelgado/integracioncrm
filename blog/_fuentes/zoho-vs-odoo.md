@@ -21,7 +21,7 @@ Trabajamos con Zoho: el sesgo queda dicho, y cada dato lleva su fuente.
 
 ## Precios
 
-| | Odoo | Zoho |
+| Aspecto | Odoo | Zoho |
 | --- | --- | --- |
 | Gratis | **Una sola aplicación**, usuarios ilimitados | Zoho CRM para 3 usuarios |
 | Entrada | Estándar, **11,90 €** el primer año (14,90 € después) | Zoho CRM Estándar, 14 € |

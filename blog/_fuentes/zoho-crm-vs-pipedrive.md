@@ -17,7 +17,7 @@ Pipedrive es de los CRM más fáciles de empezar a usar, y por eso aparece siemp
 
 ## Los precios, en euros
 
-| | Zoho CRM | Pipedrive |
+| Aspecto | Zoho CRM | Pipedrive |
 | --- | --- | --- |
 | Gratis | 3 usuarios | No existe |
 | Entrada | Estándar, 14 € | Lite, 14 € |

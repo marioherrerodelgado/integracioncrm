@@ -17,7 +17,7 @@ monday CRM entra por los ojos: tableros de colores, columnas que se arrastran y 
 
 ## Precios en euros
 
-| | Zoho CRM | monday CRM |
+| Aspecto | Zoho CRM | monday CRM |
 | --- | --- | --- |
 | Gratis | 3 usuarios | No existe |
 | Entrada | Estándar, 14 € | Básico, 12 € |
@@ -33,7 +33,7 @@ Sobre el papel monday es más barato. Ahora mira lo que trae cada plan.
 
 ## Los topes de monday, plan a plan
 
-| | Básico | Estándar | Pro |
+| Aspecto | Básico | Estándar | Pro |
 | --- | --- | --- | --- |
 | Contactos y acuerdos activos | **1.000** | 10.000 | 100.000 |
 | Columnas por tablero | **5** | 15 | 75 |

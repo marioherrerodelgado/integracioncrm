@@ -215,7 +215,7 @@ def pie(url):
         items = "".join(f'<li><a href="{u}"{ACTUAL if u == url else ""}>{t}</a></li>' for u, t in enlaces)
         cols += f'<nav class="footer-col" aria-label="{titulo}"><h2>{titulo}</h2><ul>{items}</ul></nav>'
     legal = " · ".join(f'<a href="{u}">{t}</a>' for u, t in LEGAL)
-    barra = ('<div class="footer-barra"><p>© <span data-year></span> IntegraciónCRM · Mario Herrero Delgado</p>'
+    barra = ('<div class="footer-barra"><p>© <span data-year></span> IntegraciónCRM · <a href="/mario-herrero/">Mario Herrero Delgado</a></p>'
              f'<p>{legal}</p></div>')
     return ('<footer class="site-footer"><div class="container">'
             f'<div class="footer-grid">{marca}{cols}</div>{barra}</div></footer>')

@@ -6,7 +6,8 @@ Contacto: info@integracioncrm.com · WhatsApp @marioxherrero · Madrid y remoto 
 
 ## Empresa
 
-- [Sobre nosotros](https://integracioncrm.com/sobre-nosotros/): el equipo, su enfoque de trabajo y la trayectoria de Mario Herrero Delgado (fundador y CEO; consultor senior de CRM).
+- [Sobre nosotros](https://integracioncrm.com/sobre-nosotros/): qué hace la empresa, cómo trabaja y en qué sectores.
+- [Mario Herrero Delgado](https://integracioncrm.com/mario-herrero/): fundador y CEO, consultor senior de CRM especializado en Zoho; trayectoria, especialidades, casos y artículos.
 - [Servicios](https://integracioncrm.com/servicios/): catálogo completo de servicios de CRM, integración y automatización.
 - [CRM a medida y portales para clientes](https://integracioncrm.com/crm-a-medida/): el punto diferencial: sobre el CRM existente (Zoho u otro) o uno creado desde cero, una interfaz a medida para cada puesto y portales de clientes, agentes o alumnos con la marca de la empresa. Demo del CRM con datos ficticios, dejando nombre y correo: https://integracioncrm.com/demo/
 - [CRM para pymes](https://integracioncrm.com/crm-para-pymes/): cómo elegir e implantar un CRM en una pequeña o mediana empresa de cualquier sector.

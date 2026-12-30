@@ -89,6 +89,8 @@ Performance global → Visitas a las webs.
 
 - Al enviarse un formulario, si el CRM no confirma en 8 segundos que lo ha guardado, sale un segundo
   correo por Formspree con el asunto «REVISAR: puede faltar en el CRM» (`avisarSiFaltaEnCrm`, en `script.js`).
+- [`vigilancia.yml`](.github/workflows/vigilancia.yml) comprueba además `/api/contacto/estado` unas pocas
+  veces al día y abre una incidencia si no responde bien. Cada publicación la reactiva por si GitHub la paró.
 
 ## Despliegue
 

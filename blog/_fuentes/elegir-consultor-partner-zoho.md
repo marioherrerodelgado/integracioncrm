@@ -69,7 +69,7 @@ No es malo que ganen. Es malo que no te lo digan.
 
 Para que no tengas que buscarlo:
 
-- **No somos partner de Zoho.** No vendemos licencias.
+- **No somos partner de Zoho.** No vendemos licencias: trabajamos como [consultores de Zoho independientes](/consultor-zoho-crm/).
 - **Hablas con quien lo hace.** Mario Herrero lleva la primera reunión y el proyecto.
 - **Los precios orientativos son públicos:** están en [cuánto cuesta implantar Zoho CRM](/blog/cuanto-cuesta-implantar-zoho-crm/).
 - **Todavía no publicamos el nombre de nuestros clientes** en los [casos](/casos/). Es justo que preguntes por ello.

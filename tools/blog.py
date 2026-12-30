@@ -16,7 +16,7 @@ from urllib.parse import quote
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = os.path.join(RAIZ, "blog", "_fuentes")
 BASE = "https://integracioncrm.com"
-AUTOR = {"@type": "Person", "@id": f"{BASE}/sobre-nosotros/#mario-herrero", "name": "Mario Herrero Delgado", "url": f"{BASE}/sobre-nosotros/", "image": f"{BASE}/imagenes/mario-herrero-480.jpg", "jobTitle": "CEO de IntegraciónCRM"}
+AUTOR = {"@type": "Person", "@id": f"{BASE}/mario-herrero/#mario-herrero", "name": "Mario Herrero Delgado", "url": f"{BASE}/mario-herrero/", "image": f"{BASE}/imagenes/mario-herrero-480.jpg", "jobTitle": "CEO de IntegraciónCRM"}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 e = html.escape
 
@@ -212,16 +212,16 @@ def pagina_articulo(a, todos, cabecera, pie):
         f'<a href="mailto:?subject={quote(a["titulo"])}&amp;body={quote(url_absoluta)}" data-compartir="email">Email</a>'
         f'<button type="button" data-compartir-copiar="{url_absoluta}">Copiar enlace</button></div>')
     autor = ('<aside class="autor-caja"><img src="/imagenes/mario-herrero-cara-160.jpg" width="160" height="160" alt="Mario Herrero Delgado" loading="lazy" decoding="async"/>'
-        '<div><p class="eyebrow">Sobre el autor</p><p class="autor-nombre"><a href="/sobre-nosotros/">Mario Herrero Delgado</a></p>'
+        '<div><p class="eyebrow">Sobre el autor</p><p class="autor-nombre"><a href="/mario-herrero/">Mario Herrero Delgado</a></p>'
         '<p>Fundador y CEO de IntegraciónCRM y consultor senior de CRM. Más de ocho años implantando Zoho, HubSpot y Salesforce, con especial experiencia en centros de formación.</p>'
-        '<p class="autor-enlaces"><a href="/sobre-nosotros/">Conocer al equipo</a> · <a href="https://www.linkedin.com/in/marioherrerod/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></div></aside>')
+        '<p class="autor-enlaces"><a href="/mario-herrero/">Conocer su trayectoria</a> · <a href="https://www.linkedin.com/in/marioherrerod/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></div></aside>')
     servicios = ""
     if a["relacionados"]:
         servicios = '<p class="articulo-servicios">Relacionado: ' + " · ".join(
             f'<a href="{u}">{e(nombre_de(u))}</a>' for u in a["relacionados"]) + "</p>"
 
     main = f'''<main id="contenido">
-    <section class="page-hero articulo-hero"><div class="container" data-reveal>{vis}<p class="eyebrow">{e(a["categoria"])}</p><h1>{e(a["titulo"])}</h1><p class="page-lead">{e(a["resumen"])}</p><div class="articulo-autor"><img src="/imagenes/mario-herrero-cara-96.jpg" width="96" height="96" alt="" loading="lazy" decoding="async"/><p><a href="/sobre-nosotros/">Mario Herrero Delgado</a><span>{fecha_larga(a["fecha"])}{actualizado} · {a["minutos"]} min de lectura</span></p></div></div></section>
+    <section class="page-hero articulo-hero"><div class="container" data-reveal>{vis}<p class="eyebrow">{e(a["categoria"])}</p><h1>{e(a["titulo"])}</h1><p class="page-lead">{e(a["resumen"])}</p><div class="articulo-autor"><img src="/imagenes/mario-herrero-cara-96.jpg" width="96" height="96" alt="" loading="lazy" decoding="async"/><p><a href="/mario-herrero/">Mario Herrero Delgado</a><span>{fecha_larga(a["fecha"])}{actualizado} · {a["minutos"]} min de lectura</span></p></div></div></section>
     <section class="section articulo-seccion"><div class="container detail-layout"><article class="prose articulo">
 {indice}
 {a["cuerpo_html"]}
